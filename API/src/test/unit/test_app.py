@@ -32,10 +32,15 @@ def client(session):
 
 @pytest.fixture
 def lists(session):
-    lists = [List(name="film", color="blue"), List(name="anime", color="purple")]
+    lists = [
+        List(name="film", color="blue"), 
+        List(name="anime", color="purple")
+    ]
+
     session.add(lists[0])
     session.add(lists[1])
     session.commit()
+
     return lists
 
 def test_live(client):
@@ -83,6 +88,9 @@ def test_get_list(client, lists):
     assert data["name"] == list.name
     assert data["color"] == list.color
 
+def test_get_list_404(client):
+    response = client.get("/lists/1")
+    assert response.status_code == 404
 
 def test_update_list(client, session, lists):
     list = lists[0]
@@ -100,6 +108,10 @@ def test_update_list(client, session, lists):
     assert d.name == u_list["name"]
     assert d.color == u_list["color"]
 
+def test_update_list_404(client):
+    response = client.put("/lists/1", json={"name": "film", "color": "blue"})
+    assert response.status_code == 404
+
 def test_delete_list(client, session, lists):
     list = lists[0]
 
@@ -109,3 +121,8 @@ def test_delete_list(client, session, lists):
     session.expire_all()
     with pytest.raises(ObjectDeletedError):
         session.get(List, list.id)
+
+def test_delete_list_404(client):
+    response = client.delete("/lists/1")
+    assert response.status_code == 404
+
