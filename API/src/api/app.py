@@ -1,16 +1,59 @@
+from typing import Union
 from fastapi import Depends, FastAPI, HTTPException
+from pydantic import field_validator
+from pydantic_extra_types.color import Color
 from sqlmodel import Field, SQLModel, Session, create_engine, select
+from enum import Enum
 
 class List(SQLModel, table=True):  
     id: int = Field(default=None, primary_key=True)
     name: str
     color: str
 
+    @field_validator("color", mode="before")
+    def check_color(cls, c):
+        color_obj = Color(c)
+        return color_obj.as_hex("long").upper()
+
+class ItemState(str, Enum):
+    EMPTY = ""
+    TODO = "ToDo"
+    IN_PROGRESS = "In corso"
+    DONE = "Completato"
+
+    def from_int(i: int):
+        switcher = {
+            0: ItemState.EMPTY,
+            1: ItemState.TODO,
+            2: ItemState.IN_PROGRESS,
+            3: ItemState.DONE
+        }
+
+        return switcher.get(i)
+
 class Item(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     text: str
-    state: str
+    state: ItemState = Field(default=ItemState.TODO)
     list_id: int = Field(default=None, foreign_key="list.id")
+
+    @field_validator(
+        'state', mode="before", json_schema_input_type=Union[int, str]
+    )
+    def validate_state(cls, v):
+        if v is None:
+            return ItemState.TODO
+            
+        if isinstance(v, ItemState):
+            return v
+            
+        if isinstance(v, int):
+            return ItemState.from_int(v)
+            
+        if isinstance(v, str):            
+            for state in ItemState:
+                if state.value.upper() == v.upper():
+                    return state
 
 DATABASE_URL = "sqlite:///data.db"
 engine = create_engine(DATABASE_URL)
@@ -97,6 +140,10 @@ def get_item(item_id: int, session: Session = Depends(get_session)):
     
 @app.post("/items", response_model=Item)
 def create_items(item: Item, session: Session = Depends(get_session)):
+    list = session.get(List, item.list_id)
+    if not list:
+        raise HTTPException(status_code=400, detail="Lista non esistente")
+
     session.add(item)
     session.commit()
     session.refresh(item)

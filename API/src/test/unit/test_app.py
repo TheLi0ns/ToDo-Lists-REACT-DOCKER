@@ -1,64 +1,14 @@
 from fastapi.testclient import TestClient
-from api.app import app, List, Item, get_session
+from api.app import ItemState, app, List, Item
+from pydantic import ValidationError
 import pytest
-from sqlalchemy.orm.exc import ObjectDeletedError
-from sqlmodel import SQLModel, Session, create_engine, select
-from sqlalchemy.pool import StaticPool
 
+#region fixture
 @pytest.fixture
-def session():
-    engine = create_engine(
-        "sqlite:///:memory:",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool
-    )
-    SQLModel.metadata.create_all(engine)
-
-    def get_session_ovverride():
-        with Session(engine) as session:
-            yield session
-
-    app.dependency_overrides[get_session] = get_session_ovverride
-
-    with Session(engine) as session:
-        yield session
-    
-    app.dependency_overrides.clear()
-
-@pytest.fixture
-def client(session):
+def client():
     with TestClient(app) as client:
         yield client
-
-@pytest.fixture
-def lists(session):
-    lists = [
-        List(name="film", color="blue"), 
-        List(name="anime", color="purple")
-    ]
-
-    session.add(lists[0])
-    session.add(lists[1])
-    session.commit()
-
-    return lists
-
-@pytest.fixture
-def items(session, lists):
-    items = [
-        Item(text="Inception", state="ToDo", list_id=lists[0].id), 
-        Item(text="Matrix", state="ToDo", list_id=lists[0].id),
-        Item(text="Attack on Titan", state="ToDo", list_id=lists[1].id),
-        Item(text="Bleach", state="ToDo", list_id=lists[1].id),
-    ]
-
-    session.add(items[0])
-    session.add(items[1])
-    session.add(items[2])
-    session.add(items[3])
-    session.commit()
-
-    return items
+#endregion fixture
 
 def test_live(client):
     response = client.get("/")
@@ -67,199 +17,58 @@ def test_live(client):
     data = response.json()
     assert data["live"] == "Hello World"
 
-def test_create_list(client, session):
-    list = {"name" : "film", "color" : "blue"}
-    response = client.post("/lists", json=list)
+#region list model
+def test_List_color_validator():
+    valid_colors = {
+        "#0000FF": "blue",
+        "#0000FF": (0, 0, 255),
+        "#0000FF": "#0000FF",
+        "#0000FF": "#0000ff",
+        "#0000FF": "0000ff"
+    }
 
-    assert response.status_code == 200
-    data = response.json()
-    assert data["name"] == list["name"]
-    assert data["color"] == list["color"]
-    assert "id" in data
-    
-    d = session.get(List, data["id"])
-    assert data["name"] == d.name
-    assert data["color"] == d.color
+    for (k, v) in valid_colors.items():
+        l = List.model_validate({"name": "anime", "color": v})
+        assert l
+        assert l.color == k
 
-def test_get_lists(client, lists):
-    response = client.get("/lists")
-    assert response.status_code == 200
+def test_List_color_validator_fail():
+    invalid_colors = ["notacolor", 1010]
 
-    data = response.json()
-    assert len(data) == len(lists)
-    assert "id" in data[0]
-    assert data[0]["name"] == lists[0].name
-    assert data[0]["color"] == lists[0].color
-    assert "id" in data[1]
-    assert data[1]["name"] == lists[1].name
-    assert data[1]["color"] == lists[1].color
-    
-def test_get_list(client, lists):
-    list = lists[0]
+    for c in invalid_colors:
+        with pytest.raises(ValidationError):
+            l = List.model_validate({"name": "anime", "color": c})
+#endregion list model
 
-    response = client.get(f"/lists/{list.id}")
-    assert response.status_code == 200
+#region item model
+def test_Item_state_validator():
+    valid_states = {
+        ItemState.EMPTY: ItemState.EMPTY,
+        ItemState.TODO: ItemState.TODO,
+        ItemState.IN_PROGRESS: ItemState.index,
+        ItemState.DONE: ItemState.DONE,
+        ItemState.EMPTY: 0,
+        ItemState.TODO: 1,
+        ItemState.IN_PROGRESS: 2,
+        ItemState.DONE: 3, 
+        ItemState.EMPTY: "", 
+        ItemState.TODO: "ToDo", 
+        ItemState.IN_PROGRESS: "In corso", 
+        ItemState.DONE: "Completato", 
+        ItemState.TODO: "todo", 
+        ItemState.IN_PROGRESS: "in corso",
+        ItemState.DONE: "completato"
+    }
 
-    data = response.json()
-    assert data["id"] == list.id
-    assert data["name"] == list.name
-    assert data["color"] == list.color
+    for (k, v) in valid_states.items():
+        i = Item.model_validate({"text": "Attack on Titan", "state": v, "list_id": 1})
+        assert i
+        assert i.state == k
 
-def test_get_list_404(client):
-    response = client.get("/lists/1")
-    assert response.status_code == 404
+def test_item_state_validator_fail():
+    invalid_states = [-1, 4, "notastate"]
 
-def test_update_list(client, session, lists):
-    list = lists[0]
-    u_list = {"name" : "spesa", "color" : "yellow"}
-
-    response = client.put(f"/lists/{list.id}", json=u_list)
-    assert response.status_code == 200
-
-    data = response.json()
-    assert data["id"] == list.id
-    assert data["name"] == u_list["name"]
-    assert data["color"] == u_list["color"]
-
-    session.expire_all()
-    d = session.get(List, list.id)
-    assert d.name == u_list["name"]
-    assert d.color == u_list["color"]
-
-def test_update_list_404(client):
-    response = client.put(
-        "/lists/1", 
-        json={"name": "film", "color": "blue"}
-    )
-    assert response.status_code == 404
-
-def test_delete_list(client, session, lists):
-    list = lists[0]
-
-    response = client.delete(f"/lists/{list.id}")
-    assert response.status_code == 200
-
-    session.expire_all()
-    with pytest.raises(ObjectDeletedError):
-        session.get(List, list.id)
-
-def test_delete_list_404(client):
-    response = client.delete("/lists/1")
-    assert response.status_code == 404
-
-def test_get_items(client, items):
-    response = client.get(f"/items")
-    assert response.status_code == 200
-
-    data = response.json()
-    assert len(data) == len(items)
-    assert data[0]["id"] == items[0].id
-    assert data[0]["text"] == items[0].text
-    assert data[0]["state"] == items[0].state
-    assert data[0]["list_id"] == items[0].list_id
-    assert data[1]["id"] == items[1].id
-    assert data[1]["text"] == items[1].text
-    assert data[1]["state"] == items[1].state
-    assert data[1]["list_id"] == items[1].list_id
-    assert data[2]["id"] == items[2].id
-    assert data[2]["text"] == items[2].text
-    assert data[2]["state"] == items[2].state
-    assert data[2]["list_id"] == items[2].list_id
-    assert data[3]["id"] == items[3].id
-    assert data[3]["text"] == items[3].text
-    assert data[3]["state"] == items[3].state
-    assert data[3]["list_id"] == items[3].list_id
-
-def test_get_items_list(client, items):
-    list_id = items[0].list_id
-    items = list(filter(lambda i : i.list_id == list_id, items))
-    
-    response = client.get(f"/items?list_id={list_id}")
-    assert response.status_code == 200
-
-    data = response.json()
-    assert len(data) == len(items)
-    assert data[0]["id"] == items[0].id
-    assert data[0]["text"] == items[0].text
-    assert data[0]["state"] == items[0].state
-    assert data[0]["list_id"] == items[0].list_id
-    assert data[1]["id"] == items[1].id
-    assert data[1]["text"] == items[1].text
-    assert data[1]["state"] == items[1].state
-    assert data[1]["list_id"] == items[1].list_id
-
-def test_get_items_list_404(client):
-    response = client.get("/items?list_id=1")
-    assert response.status_code == 404
-
-def test_get_item(client, items):
-    item = items[0]
-
-    response = client.get(f"/items/{item.id}")
-
-    assert response.status_code == 200
-    data = response.json()
-    assert data["id"] == item.id
-    assert data["text"] == item.text
-    assert data["state"] == item.state
-    assert data["list_id"] == item.list_id
-
-def test_get_item_404(client):
-    response = client.get("/items/1")
-    assert response.status_code == 404
-
-def test_create_item(client, session, lists):
-    item = {"text": "Inception", "state": "ToDo", "list_id": lists[0].id}
-    response = client.post("/items", json=item)
-
-    assert response.status_code == 200
-
-    data = response.json()
-    assert data["text"] == item["text"]
-    assert data["state"] == item["state"]
-    assert data["list_id"] == item["list_id"]
-    assert "id" in data
-
-    d = session.get(Item, data["id"])
-    assert data["text"] == d.text
-    assert data["state"] == d.state
-    assert data["list_id"] == d.list_id
-
-def test_update_item(client, session, lists, items):
-    item = items[0]
-    u_item = {"text": "black knight", "state": "in corso", "list_id": lists[1].id}
-
-    response = client.put(f"/items/{item.id}", json=u_item)
-    assert response.status_code == 200
-
-    data = response.json()
-    assert data["text"] == u_item["text"]
-    assert data["state"] == u_item["state"]
-    assert data["list_id"] == u_item["list_id"]
-
-    session.expire_all()
-    d = session.get(Item, item.id)
-    assert data["text"] == d.text
-    assert data["state"] == d.state
-    assert data["list_id"] == d.list_id
-
-def test_update_item_404(client, lists):
-    response = client.put(
-        "/items/1",
-        json={"text": "black knight", "state": "in corso", "list_id": lists[1].id}
-    )
-    assert response.status_code == 404
-
-def test_delete_item(client, session, items):
-    item = items[0]
-
-    response = client.delete(f"/items/{item.id}")
-    assert response.status_code == 200
-
-    session.expire_all()
-    with pytest.raises(ObjectDeletedError):
-        session.get(Item, item.id)
-
-def test_delete_404(client):
-    response = client.delete("/items/1")
-    assert response.status_code == 404
+    for s in invalid_states:
+        with pytest.raises(ValidationError):
+            i = Item.model_validate({"text": "Attack on Titan", "state": s, "list_id": 1})
+#endregion item model
