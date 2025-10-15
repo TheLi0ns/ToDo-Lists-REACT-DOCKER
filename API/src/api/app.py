@@ -1,59 +1,7 @@
-from typing import Union
 from fastapi import Depends, FastAPI, HTTPException
-from pydantic import field_validator
-from pydantic_extra_types.color import Color
-from sqlmodel import Field, SQLModel, Session, create_engine, select
-from enum import Enum
-
-class List(SQLModel, table=True):  
-    id: int = Field(default=None, primary_key=True)
-    name: str
-    color: str
-
-    @field_validator("color", mode="before")
-    def check_color(cls, c):
-        color_obj = Color(c)
-        return color_obj.as_hex("long").upper()
-
-class ItemState(str, Enum):
-    EMPTY = ""
-    TODO = "ToDo"
-    IN_PROGRESS = "In corso"
-    DONE = "Completato"
-
-    def from_int(i: int):
-        switcher = {
-            0: ItemState.EMPTY,
-            1: ItemState.TODO,
-            2: ItemState.IN_PROGRESS,
-            3: ItemState.DONE
-        }
-
-        return switcher.get(i)
-
-class Item(SQLModel, table=True):
-    id: int = Field(default=None, primary_key=True)
-    text: str
-    state: ItemState = Field(default=ItemState.TODO)
-    list_id: int = Field(default=None, foreign_key="list.id")
-
-    @field_validator(
-        'state', mode="before", json_schema_input_type=Union[int, str]
-    )
-    def validate_state(cls, v):
-        if v is None:
-            return ItemState.TODO
-            
-        if isinstance(v, ItemState):
-            return v
-            
-        if isinstance(v, int):
-            return ItemState.from_int(v)
-            
-        if isinstance(v, str):            
-            for state in ItemState:
-                if state.value.upper() == v.upper():
-                    return state
+from sqlmodel import SQLModel, Session, create_engine, select
+from api.models.list import ListTable, ListCreate, ListUpdate
+from api.models.item import ItemTable, ItemCreate, ItemUpdate
 
 DATABASE_URL = "sqlite:///data.db"
 engine = create_engine(DATABASE_URL)
@@ -69,36 +17,45 @@ app = FastAPI()
 def live():
     return {"live" : "Hello World"}
 
-@app.get("/lists", response_model=list[List])
+@app.get("/lists", response_model=list[ListTable])
 def get_lists(session: Session = Depends(get_session)):
-    lists = session.exec(select(List)).all()
+    lists = session.exec(select(ListTable)).all()
 
     return lists
 
-@app.get("/lists/{list_id}", response_model=List)
+@app.get("/lists/{list_id}", response_model=ListTable)
 def get_list(list_id: int, session: Session = Depends(get_session)):
-    list = session.get(List, list_id)
+    list = session.get(ListTable, list_id)
     if not list:
         raise HTTPException(status_code=404, detail="Lista non trovata")
     
     return list
 
-@app.post("/lists", response_model=List)
-def create_list(list: List, session: Session = Depends(get_session)):
+@app.post("/lists", response_model=ListTable)
+def create_list(list: ListCreate, session: Session = Depends(get_session)):
+    list = list.to_db_model()
+
     session.add(list)
     session.commit()
     session.refresh(list)
 
     return list
 
-@app.put("/lists/{list_id}", response_model=List)
-def update_list(list_id: int, updated_list: List, session: Session = Depends(get_session)):
-    list = session.get(List, list_id)
+@app.put("/lists/{list_id}", response_model=ListTable)
+def update_list(list_id: int, updated_list: ListUpdate = None, session: Session = Depends(get_session)):    
+    list = session.get(ListTable, list_id)
     if not list:
         raise HTTPException(status_code=404, detail="Lista non trovata")
     
-    list.name = updated_list.name
-    list.color = updated_list.color
+    if updated_list is None:
+        return list
+
+    if updated_list.name is not None:
+        list.name = updated_list.name
+    
+    if updated_list.color is not None:
+        list.color = updated_list.color
+    
     session.commit()
     session.refresh(list)
 
@@ -106,7 +63,7 @@ def update_list(list_id: int, updated_list: List, session: Session = Depends(get
 
 @app.delete("/lists/{list_id}")
 def delete_list(list_id: int, session: Session = Depends(get_session)):
-    list = session.get(List, list_id)
+    list = session.get(ListTable, list_id)
     if not list:
         raise HTTPException(status_code=404, detail="Lista non trovata")
     
@@ -115,34 +72,43 @@ def delete_list(list_id: int, session: Session = Depends(get_session)):
 
     return {"message": "Lista eliminata con successo"}
 
-@app.get("/items", response_model=list[Item])
+@app.get("/items", response_model=list[ItemTable])
 def get_items(list_id: int = None, session: Session = Depends(get_session)):
     if list_id is None:
-        items = session.exec(select(Item)).all()
+        items = session.exec(select(ItemTable)).all()
 
         return items
     
-    list = session.get(List, list_id)
+    list = session.get(ListTable, list_id)
     if not list:
         raise HTTPException(status_code=404, detail="Lista non trovata")
 
-    items = session.exec(select(Item).where(Item.list_id == list_id)).all()
+    items = session.exec(select(ItemTable).where(ItemTable.list_id == list_id)).all()
 
     return items
 
-@app.get("/items/{item_id}", response_model=Item)
+@app.get("/items/{item_id}", response_model=ItemTable)
 def get_item(item_id: int, session: Session = Depends(get_session)):
-    item = session.get(Item, item_id)
+    item = session.get(ItemTable, item_id)
     if not item:
         raise HTTPException(status_code=404, detail="Item non trovato")
     
     return item
     
-@app.post("/items", response_model=Item)
-def create_items(item: Item, session: Session = Depends(get_session)):
-    list = session.get(List, item.list_id)
+@app.post("/items", response_model=ItemTable)
+def create_items(item: ItemCreate, session: Session = Depends(get_session)):
+    list = session.get(ListTable, item.list_id)
     if not list:
-        raise HTTPException(status_code=400, detail="Lista non esistente")
+        raise HTTPException(
+            status_code=422, 
+            detail = {
+                "loc": ["body", "list_id"],
+                "msg": "Foreign key violation - list_id not found",
+                "type": "value_error.foreign_key"
+            }
+        )
+
+    item = item.to_db_table()
 
     session.add(item)
     session.commit()
@@ -150,23 +116,32 @@ def create_items(item: Item, session: Session = Depends(get_session)):
 
     return item
 
-@app.put("/items/{item_id}", response_model=Item)
-def update_item(item_id: int, update_item: Item, session: Session = Depends(get_session)):
-    item = session.get(Item, item_id)
+@app.put("/items/{item_id}", response_model=ItemTable)
+def update_item(item_id: int, updated_item: ItemUpdate = None, session: Session = Depends(get_session)):    
+    item = session.get(ItemTable, item_id)
     if not item:
         raise HTTPException(status_code=404, detail="Item non trovato")
     
-    item.text = update_item.text
-    item.state = update_item.state
-    item.list_id = update_item.list_id
+    if updated_item is None:
+            return item
+
+    if updated_item.text is not None:
+        item.text = updated_item.text
+
+    if updated_item.state is not None:
+        item.state = updated_item.state
+    
+    if updated_item.list_id is not None:
+        item.list_id = updated_item.list_id
+    
     session.commit()
     session.refresh(item)
 
     return item
 
-@app.delete("/items/{item_id}", response_model=Item)
+@app.delete("/items/{item_id}", response_model=ItemTable)
 def delete_item(item_id: int, session: Session = Depends(get_session)):
-    item = session.get(Item, item_id)
+    item = session.get(ItemTable, item_id)
     if not item:
         raise HTTPException(status_code=404, detail="Item non trovato")
     

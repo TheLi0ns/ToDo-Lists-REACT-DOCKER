@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
-from api.app import app, List, Item, get_session
+from api.app import app, get_session
+from api.models.list import ListTable
+from api.models.item import ItemState, ItemTable
 import pytest
 from sqlalchemy.orm.exc import ObjectDeletedError
 from sqlmodel import SQLModel, Session, create_engine
@@ -36,8 +38,8 @@ def client(session):
 @pytest.fixture
 def lists(session):
     lists = [
-        List(name="film", color="blue"), 
-        List(name="anime", color="purple")
+        ListTable(name="film", color="#0000FF"), 
+        ListTable(name="anime", color="#800080")
     ]
 
     session.add(lists[0])
@@ -49,10 +51,10 @@ def lists(session):
 @pytest.fixture
 def items(session, lists):
     items = [
-        Item(text="Inception", state="ToDo", list_id=lists[0].id), 
-        Item(text="Matrix", state="ToDo", list_id=lists[0].id),
-        Item(text="Attack on Titan", state="ToDo", list_id=lists[1].id),
-        Item(text="Bleach", state="ToDo", list_id=lists[1].id),
+        ItemTable(text="Inception", state=ItemState.TODO, list_id=lists[0].id), 
+        ItemTable(text="Matrix", state=ItemState.TODO, list_id=lists[0].id),
+        ItemTable(text="Attack on Titan", state=ItemState.TODO, list_id=lists[1].id),
+        ItemTable(text="Bleach", state=ItemState.TODO, list_id=lists[1].id),
     ]
 
     session.add(items[0])
@@ -66,7 +68,7 @@ def items(session, lists):
 
 #region test list endpoints
 def test_create_list(client, session):
-    list = {"name" : "film", "color" : "blue"}
+    list = {"name" : "film", "color" : "#0000FF"}
     response = client.post("/lists", json=list)
 
     assert response.status_code == 200
@@ -75,7 +77,7 @@ def test_create_list(client, session):
     assert data["color"] == list["color"]
     assert "id" in data
     
-    d = session.get(List, data["id"])
+    d = session.get(ListTable, data["id"])
     assert data["name"] == d.name
     assert data["color"] == d.color
 
@@ -109,7 +111,7 @@ def test_get_list_404(client):
 
 def test_update_list(client, session, lists):
     list = lists[0]
-    u_list = {"name" : "spesa", "color" : "yellow"}
+    u_list = {"name" : "spesa", "color" : "#FFEA00"}
 
     response = client.put(f"/lists/{list.id}", json=u_list)
     assert response.status_code == 200
@@ -120,14 +122,81 @@ def test_update_list(client, session, lists):
     assert data["color"] == u_list["color"]
 
     session.expire_all()
-    d = session.get(List, list.id)
+    d = session.get(ListTable, list.id)
     assert d.name == u_list["name"]
     assert d.color == u_list["color"]
+
+def test_update_list_no_name(client, session, lists):
+    list = lists[0]
+    u_list = {"color" : "#FFEA00"}
+
+    response = client.put(f"/lists/{list.id}", json=u_list)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == list.name
+    assert data["color"] == u_list["color"]
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == list.name
+    assert d.color == u_list["color"]
+
+def test_update_list_no_color(client, session, lists):
+    list = lists[0]
+    u_list = {"name" : "spesa"}
+
+    response = client.put(f"/lists/{list.id}", json=u_list)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == u_list["name"]
+    assert data["color"] == list.color
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == u_list["name"]
+    assert d.color == list.color
+
+def test_update_list_no_data(client, session, lists):
+    list = lists[0]
+    u_list = {}
+
+    response = client.put(f"/lists/{list.id}", json=u_list)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == list.name
+    assert data["color"] == list.color
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == list.name
+    assert d.color == list.color
+
+def test_update_list_no_json(client, session, lists):
+    list = lists[0]
+
+    response = client.put(f"/lists/{list.id}")
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == list.name
+    assert data["color"] == list.color
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == list.name
+    assert d.color == list.color
 
 def test_update_list_404(client):
     response = client.put(
         "/lists/1", 
-        json={"name": "film", "color": "blue"}
+        json={"name": "film", "color": "#0000FF"}
     )
     assert response.status_code == 404
 
@@ -139,7 +208,7 @@ def test_delete_list(client, session, lists):
 
     session.expire_all()
     with pytest.raises(ObjectDeletedError):
-        session.get(List, list.id)
+        session.get(ListTable, list.id)
 
 def test_delete_list_404(client):
     response = client.delete("/lists/1")
@@ -171,10 +240,9 @@ def test_get_items(client, items):
     assert data[3]["list_id"] == items[3].list_id
 
 def test_get_items_list(client, items):
-    list_id = items[0].list_id
-    items = list(filter(lambda i : i.list_id == list_id, items))
+    items = [items[0], items[1]]
     
-    response = client.get(f"/items?list_id={list_id}")
+    response = client.get(f"/items?list_id={items[0].list_id}")
     assert response.status_code == 200
 
     data = response.json()
@@ -209,7 +277,7 @@ def test_get_item_404(client):
     assert response.status_code == 404
 
 def test_create_item(client, session, lists):
-    item = {"text": "Inception", "state": "ToDo", "list_id": lists[0].id}
+    item = {"text": "Inception", "state": ItemState.TODO, "list_id": lists[0].id}
     response = client.post("/items", json=item)
 
     assert response.status_code == 200
@@ -220,20 +288,20 @@ def test_create_item(client, session, lists):
     assert data["list_id"] == item["list_id"]
     assert "id" in data
 
-    d = session.get(Item, data["id"])
+    d = session.get(ItemTable, data["id"])
     assert data["text"] == d.text
     assert data["state"] == d.state
     assert data["list_id"] == d.list_id
 
-def test_create_item_400(client):
-    item = {"text": "Inception", "state": "ToDo", "list_id": 1}
+def test_create_item_422(client):
+    item = {"text": "Inception", "state": ItemState.TODO, "list_id": 1}
     response = client.post("/items", json=item)
 
-    assert response.status_code == 400
+    assert response.status_code == 422
 
 def test_update_item(client, session, lists, items):
     item = items[0]
-    u_item = {"text": "black knight", "state": "In corso", "list_id": lists[1].id}
+    u_item = {"text": "black knight", "state": ItemState.IN_PROGRESS, "list_id": lists[1].id}
 
     response = client.put(f"/items/{item.id}", json=u_item)
     assert response.status_code == 200
@@ -244,7 +312,150 @@ def test_update_item(client, session, lists, items):
     assert data["list_id"] == u_item["list_id"]
 
     session.expire_all()
-    d = session.get(Item, item.id)
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_text(client, session, lists, items):
+    item = items[0]
+    u_item = {"state": ItemState.IN_PROGRESS, "list_id": lists[1].id}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == item.text
+    assert data["state"] == u_item["state"]
+    assert data["list_id"] == u_item["list_id"]
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_state(client, session, lists, items):
+    item = items[0]
+    u_item = {"text": "black knight", "list_id": lists[1].id}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == u_item["text"]
+    assert data["state"] == item.state
+    assert data["list_id"] == u_item["list_id"]
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_list_id(client, session, items):
+    item = items[0]
+    u_item = {"text": "black knight", "state": ItemState.IN_PROGRESS}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == u_item["text"]
+    assert data["state"] == u_item["state"]
+    assert data["list_id"] == item.list_id
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_text_no_state(client, session, lists, items):
+    item = items[0]
+    u_item = {"list_id": lists[1].id}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == item.text
+    assert data["state"] == item.state
+    assert data["list_id"] == u_item["list_id"]
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_text_no_list_id(client, session, items):
+    item = items[0]
+    u_item = {"state": ItemState.IN_PROGRESS}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == item.text
+    assert data["state"] == u_item["state"]
+    assert data["list_id"] == item.list_id
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_state_no_list_id(client, session, items):
+    item = items[0]
+    u_item = {"text": "black knight"}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == u_item["text"]
+    assert data["state"] == item.state
+    assert data["list_id"] == item.list_id
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_data(client, session, items):
+    item = items[0]
+    u_item = {}
+
+    response = client.put(f"/items/{item.id}", json=u_item)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == item.text
+    assert data["state"] == item.state
+    assert data["list_id"] == item.list_id
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
+    assert data["text"] == d.text
+    assert data["state"] == d.state
+    assert data["list_id"] == d.list_id
+
+def test_update_item_no_json(client, session, items):
+    item = items[0]
+
+    response = client.put(f"/items/{item.id}")
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["text"] == item.text
+    assert data["state"] == item.state
+    assert data["list_id"] == item.list_id
+
+    session.expire_all()
+    d = session.get(ItemTable, item.id)
     assert data["text"] == d.text
     assert data["state"] == d.state
     assert data["list_id"] == d.list_id
@@ -264,7 +475,7 @@ def test_delete_item(client, session, items):
 
     session.expire_all()
     with pytest.raises(ObjectDeletedError):
-        session.get(Item, item.id)
+        session.get(ItemTable, item.id)
 
 def test_delete_404(client):
     response = client.delete("/items/1")

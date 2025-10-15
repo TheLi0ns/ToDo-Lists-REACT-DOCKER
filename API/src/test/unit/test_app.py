@@ -1,6 +1,8 @@
+from api.app import app
 from fastapi.testclient import TestClient
-from api.app import ItemState, app, List, Item
-from pydantic import ValidationError
+from api.models.list import check_color
+from api.models.item import ItemState, check_state
+from pydantic_core import PydanticCustomError
 import pytest
 
 #region fixture
@@ -18,7 +20,7 @@ def test_live(client):
     assert data["live"] == "Hello World"
 
 #region list model
-def test_List_color_validator():
+def test_List_check_color():
     valid_colors = {
         "#0000FF": "blue",
         "#0000FF": (0, 0, 255),
@@ -28,20 +30,19 @@ def test_List_color_validator():
     }
 
     for (k, v) in valid_colors.items():
-        l = List.model_validate({"name": "anime", "color": v})
-        assert l
-        assert l.color == k
+        c = check_color(v)
+        assert c == k
 
-def test_List_color_validator_fail():
+def test_List_check_color_fail():
     invalid_colors = ["notacolor", 1010]
 
     for c in invalid_colors:
-        with pytest.raises(ValidationError):
-            l = List.model_validate({"name": "anime", "color": c})
+        with pytest.raises(PydanticCustomError):
+            c = check_color(c)
 #endregion list model
 
 #region item model
-def test_Item_state_validator():
+def test_Item_check_state():
     valid_states = {
         ItemState.EMPTY: ItemState.EMPTY,
         ItemState.TODO: ItemState.TODO,
@@ -61,14 +62,13 @@ def test_Item_state_validator():
     }
 
     for (k, v) in valid_states.items():
-        i = Item.model_validate({"text": "Attack on Titan", "state": v, "list_id": 1})
-        assert i
-        assert i.state == k
+        s = check_state(v)
+        assert s == k
 
 def test_item_state_validator_fail():
     invalid_states = [-1, 4, "notastate"]
 
     for s in invalid_states:
-        with pytest.raises(ValidationError):
-            i = Item.model_validate({"text": "Attack on Titan", "state": s, "list_id": 1})
+        s = check_state(s)
+        assert s is None
 #endregion item model
