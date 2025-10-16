@@ -1,10 +1,10 @@
+import os
 from fastapi import Depends, FastAPI, HTTPException
 from sqlmodel import SQLModel, Session, create_engine, select
 from api.models.list import ListTable, ListCreate, ListUpdate
 from api.models.item import ItemTable, ItemCreate, ItemUpdate
 
-DATABASE_URL = "sqlite:///data.db"
-engine = create_engine(DATABASE_URL)
+engine = create_engine(os.getenv('DATABASE_URL', 'sqlite:///data.db'))
 SQLModel.metadata.create_all(engine)
 
 def get_session():

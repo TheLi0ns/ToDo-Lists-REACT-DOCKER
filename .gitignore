@@ -1,3 +1,5 @@
 .vscode/settings.json
 __pycache__
 API/src/test/unit/data.db
+database/
+*.db
