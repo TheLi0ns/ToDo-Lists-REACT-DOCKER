@@ -1,6 +1,7 @@
 
 import subprocess
 import pytest
+import os
 import requests
 from testcontainers.core.container import DockerContainer
 from testcontainers.core.waiting_utils import wait_for_logs
@@ -8,7 +9,7 @@ from testcontainers.core.waiting_utils import wait_for_logs
 subprocess.run([
     "docker", "build", 
     "-t", "api_todo_rd:test",  # Tag dell'immagine
-    "C:\\Users\\TheLion\\Desktop\\docker\\ToDo Lists REACT+DOCKER\\api"  # Path al Dockerfile
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")  # Path al Dockerfile
 ], check=True)
 
 @pytest.fixture(scope="session")

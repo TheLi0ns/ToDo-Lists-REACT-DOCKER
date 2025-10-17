@@ -37,7 +37,7 @@ def check_state(s):
 class ItemTable(SQLModel, table=True):
     id: int = Field(default=None, primary_key=True)
     text: str
-    state: ItemState = Field(default=ItemState.TODO)
+    state: str
     list_id: int = Field(default=None, foreign_key="listtable.id")
 
 
@@ -52,7 +52,8 @@ class ItemCreate(BaseModel):
         return check_state(v)
 
     def to_db_table(self):
-        return ItemTable(text = self.text, state = self.state, list_id=self.list_id)
+        print(self.state.value if isinstance(self.state, ItemState) else self.state)
+        return ItemTable(text = self.text, state = self.state.value if isinstance(self.state, ItemState) else self.state, list_id=self.list_id)
 
 class ItemUpdate(BaseModel):
     text: Optional[str] = None

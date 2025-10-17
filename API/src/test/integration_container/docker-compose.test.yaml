@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:latest
+    container_name: todo_rd_mysql_test
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=todo
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=user
+    ports:
+      - "9001:3306"
+    networks:
+      - backend_network
+    healthcheck:
+      test: ["CMD", "mysql", "-uroot", "-proot", "-e", "SELECT * FROM information_schema.tables"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  api:
+    build:
+      context: ../../../.
+      dockerfile: dockerfile
+    container_name: todo_rd_api_test
+    ports: 
+      - "9000:80"
+    networks:
+      - backend_network
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=mysql+pymysql://user:user@db:3306/todo
+  
+networks:
+  backend_network:
+    driver: bridge
