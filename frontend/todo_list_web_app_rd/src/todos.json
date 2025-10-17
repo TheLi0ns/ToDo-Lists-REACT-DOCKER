@@ -1,0 +1,1785 @@
+[
+    {
+        "id": 0,
+        "name": "id Lorem sint officia cupidatat ",
+        "color": "purple",
+        "items": [
+            {
+                "id": 0,
+                "text": "esse aliqua aute",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "eiusmod adipisicing",
+                "state": "ToDo"
+            },
+            {
+                "id": 2,
+                "text": "esse fugiat ut dolore aute in officia voluptate pariatur id",
+                "state": "ToDo"
+            },
+            {
+                "id": 3,
+                "text": "consectetur",
+                "state": "Finito"
+            },
+            {
+                "id": 4,
+                "text": "magna excepteur adipisicing ipsum nisi sit mollit ullamco anim",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "culpa",
+                "state": "In corso"
+            },
+            {
+                "id": 6,
+                "text": "aliquip pariatur duis nostrud ullamco mollit",
+                "state": "Finito"
+            },
+            {
+                "id": 7,
+                "text": "ut laboris elit",
+                "state": "In corso"
+            },
+            {
+                "id": 8,
+                "text": "id",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "nulla consectetur ad do",
+                "state": "Finito"
+            },
+            {
+                "id": 10,
+                "text": "exercitation velit ullamco nostrud cupidatat excepteur nisi magna",
+                "state": "ToDo"
+            },
+            {
+                "id": 11,
+                "text": "ullamco ex amet ipsum in",
+                "state": "ToDo"
+            },
+            {
+                "id": 12,
+                "text": "cupidatat deserunt",
+                "state": "In corso"
+            },
+            {
+                "id": 13,
+                "text": "ad ex quis consectetur do",
+                "state": "In corso"
+            },
+            {
+                "id": 14,
+                "text": "excepteur pariatur non exercitation magna est commodo",
+                "state": "In corso"
+            },
+            {
+                "id": 15,
+                "text": "sunt do",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "laboris veniam veniam",
+                "state": "In corso"
+            },
+            {
+                "id": 17,
+                "text": "minim ipsum enim exercitation sint laborum",
+                "state": "ToDo"
+            },
+            {
+                "id": 18,
+                "text": "ullamco excepteur aliquip et ipsum mollit fugiat",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "ex qui magna",
+                "state": "Finito"
+            },
+            {
+                "id": 20,
+                "text": "do ad aute ut esse non commodo",
+                "state": "ToDo"
+            },
+            {
+                "id": 21,
+                "text": "veniam elit velit occaecat dolor do in quis qui",
+                "state": "Finito"
+            },
+            {
+                "id": 22,
+                "text": "cillum adipisicing eiusmod laborum et eiusmod amet irure",
+                "state": "In corso"
+            },
+            {
+                "id": 23,
+                "text": "labore nostrud ad dolor elit ipsum Lorem exercitation",
+                "state": "ToDo"
+            },
+            {
+                "id": 24,
+                "text": "amet mollit labore",
+                "state": "In corso"
+            },
+            {
+                "id": 25,
+                "text": "adipisicing duis qui deserunt sint",
+                "state": "Finito"
+            },
+            {
+                "id": 26,
+                "text": "excepteur",
+                "state": "ToDo"
+            },
+            {
+                "id": 27,
+                "text": "eiusmod aute culpa occaecat ea exercitation labore nostrud",
+                "state": "ToDo"
+            },
+            {
+                "id": 28,
+                "text": "magna in do laborum duis cillum in",
+                "state": "Finito"
+            }
+        ]
+    },
+    {
+        "id": 1,
+        "name": "consequat c",
+        "color": "pink",
+        "items": [
+            {
+                "id": 0,
+                "text": "in commodo consectetur quis ullamco mollit",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "ea sint enim dolore",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "veniam in in",
+                "state": "ToDo"
+            },
+            {
+                "id": 3,
+                "text": "fugiat occaecat minim sunt",
+                "state": "In corso"
+            },
+            {
+                "id": 4,
+                "text": "dolore occaecat minim cillum laborum culpa irure laboris tempor occaecat",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "sit id adipisicing proident fugiat quis est officia fugiat ad",
+                "state": "Finito"
+            },
+            {
+                "id": 6,
+                "text": "esse",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "nisi do velit tempor nostrud quis exercitation",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "consequat est esse non",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "ad elit sunt duis do occaecat aute",
+                "state": "ToDo"
+            },
+            {
+                "id": 10,
+                "text": "commodo",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "anim mollit aute occaecat ipsum aliqua nulla aliqua ex",
+                "state": "ToDo"
+            },
+            {
+                "id": 12,
+                "text": "cillum",
+                "state": "ToDo"
+            },
+            {
+                "id": 13,
+                "text": "sunt enim laboris eu nulla laboris id commodo",
+                "state": "ToDo"
+            },
+            {
+                "id": 14,
+                "text": "do incididunt nulla dolor eu reprehenderit ipsum esse magna ullamco",
+                "state": "ToDo"
+            },
+            {
+                "id": 15,
+                "text": "deserunt labore qui irure dolor",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "sit",
+                "state": "In corso"
+            },
+            {
+                "id": 17,
+                "text": "reprehenderit officia cupidatat commodo proident do",
+                "state": "Finito"
+            },
+            {
+                "id": 18,
+                "text": "excepteur ex enim occaecat reprehenderit",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "ad ullamco consequat esse nostrud nulla",
+                "state": "Finito"
+            },
+            {
+                "id": 20,
+                "text": "officia",
+                "state": "ToDo"
+            },
+            {
+                "id": 21,
+                "text": "incididunt proident laboris labore esse",
+                "state": "In corso"
+            },
+            {
+                "id": 22,
+                "text": "fugiat officia sint deserunt mollit quis irure sit duis enim",
+                "state": "In corso"
+            },
+            {
+                "id": 23,
+                "text": "est incididunt id",
+                "state": "Finito"
+            },
+            {
+                "id": 24,
+                "text": "incididunt non sint commodo esse esse nisi officia",
+                "state": "Finito"
+            },
+            {
+                "id": 25,
+                "text": "Lorem ut sint",
+                "state": "Finito"
+            },
+            {
+                "id": 26,
+                "text": "excepteur dolor ex id non dolore",
+                "state": "Finito"
+            },
+            {
+                "id": 27,
+                "text": "ullamco culpa irure veniam ipsum dolore",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "ad ad magna veni",
+        "color": "gray",
+        "items": [
+            {
+                "id": 0,
+                "text": "ad",
+                "state": "In corso"
+            },
+            {
+                "id": 1,
+                "text": "id",
+                "state": "Finito"
+            },
+            {
+                "id": 2,
+                "text": "deserunt irure pariatur",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "ea est officia commodo do enim minim nisi",
+                "state": "In corso"
+            },
+            {
+                "id": 4,
+                "text": "ut veniam laborum est mollit non nostrud excepteur eu",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "voluptate irure voluptate mollit",
+                "state": "ToDo"
+            },
+            {
+                "id": 6,
+                "text": "nisi",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "est est",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "in mollit Lorem",
+                "state": "Finito"
+            },
+            {
+                "id": 9,
+                "text": "excepteur amet minim aute aute commodo id non",
+                "state": "In corso"
+            },
+            {
+                "id": 10,
+                "text": "culpa sit aliqua amet Lorem duis esse id",
+                "state": "Finito"
+            },
+            {
+                "id": 11,
+                "text": "dolore ea adipisicing",
+                "state": "Finito"
+            },
+            {
+                "id": 12,
+                "text": "nisi veniam ad laboris mollit enim exercitation nulla",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "quis adipisicing",
+                "state": "Finito"
+            },
+            {
+                "id": 14,
+                "text": "laborum sit eiusmod esse exercitation culpa reprehenderit esse cillum anim",
+                "state": "In corso"
+            },
+            {
+                "id": 15,
+                "text": "consequat Lorem exercitation eiusmod ea ad occaecat excepteur",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "sunt ut esse laborum",
+                "state": "In corso"
+            },
+            {
+                "id": 17,
+                "text": "tempor ipsum commodo et deserunt non excepteur laborum eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 18,
+                "text": "consequat qui labore magna",
+                "state": "ToDo"
+            },
+            {
+                "id": 19,
+                "text": "et voluptate occaecat aliquip nulla",
+                "state": "In corso"
+            },
+            {
+                "id": 20,
+                "text": "id ipsum tempor mollit officia adipisicing anim veniam",
+                "state": "Finito"
+            },
+            {
+                "id": 21,
+                "text": "id ad commodo veniam id nisi eu excepteur excepteur",
+                "state": "In corso"
+            },
+            {
+                "id": 22,
+                "text": "dolor aliqua eu in sunt sunt deserunt reprehenderit commodo",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "name": "magna officia est fugiat commod",
+        "color": "blue",
+        "items": [
+            {
+                "id": 0,
+                "text": "aliqua reprehenderit",
+                "state": "ToDo"
+            },
+            {
+                "id": 1,
+                "text": "eiusmod dolor dolore officia consectetur ullamco eiusmod",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "ut amet laborum occaecat enim ullamco",
+                "state": "Finito"
+            },
+            {
+                "id": 3,
+                "text": "do occaecat dolor et nisi officia id qui",
+                "state": "In corso"
+            },
+            {
+                "id": 4,
+                "text": "duis aute sunt occaecat amet esse aliquip sint",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "cupidatat consequat quis",
+                "state": "In corso"
+            },
+            {
+                "id": 6,
+                "text": "minim est consectetur tempor commodo pariatur deserunt nulla ad veniam",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "anim occaecat labore occaecat mollit",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "consequat Lorem pariatur laborum et commodo dolore minim eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "minim officia",
+                "state": "In corso"
+            },
+            {
+                "id": 10,
+                "text": "excepteur veniam amet sint ea excepteur elit",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "reprehenderit reprehenderit eu exercitation veniam",
+                "state": "ToDo"
+            },
+            {
+                "id": 12,
+                "text": "dolor nulla qui consequat est in minim eiusmod fugiat",
+                "state": "ToDo"
+            },
+            {
+                "id": 13,
+                "text": "anim eu",
+                "state": "In corso"
+            },
+            {
+                "id": 14,
+                "text": "commodo irure commodo velit enim velit non esse",
+                "state": "Finito"
+            },
+            {
+                "id": 15,
+                "text": "dolor sit ex sunt ullamco tempor consectetur consequat",
+                "state": "In corso"
+            },
+            {
+                "id": 16,
+                "text": "id sit excepteur",
+                "state": "ToDo"
+            },
+            {
+                "id": 17,
+                "text": "fugiat",
+                "state": "In corso"
+            },
+            {
+                "id": 18,
+                "text": "aliqua",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "esse est fugiat ullamco",
+                "state": "In corso"
+            },
+            {
+                "id": 20,
+                "text": "exercitation cupidatat",
+                "state": "In corso"
+            },
+            {
+                "id": 21,
+                "text": "fugiat laborum pariatur quis",
+                "state": "In corso"
+            },
+            {
+                "id": 22,
+                "text": "officia nostrud veniam",
+                "state": "In corso"
+            },
+            {
+                "id": 23,
+                "text": "qui amet excepteur consequat sunt dolore tempor",
+                "state": "ToDo"
+            },
+            {
+                "id": 24,
+                "text": "in nulla eu laboris amet ea nostrud ullamco",
+                "state": "ToDo"
+            },
+            {
+                "id": 25,
+                "text": "reprehenderit non enim quis veniam aliquip",
+                "state": "In corso"
+            },
+            {
+                "id": 26,
+                "text": "mollit minim sunt consectetur",
+                "state": "Finito"
+            },
+            {
+                "id": 27,
+                "text": "laborum non proident reprehenderit duis mollit elit reprehenderit",
+                "state": "Finito"
+            },
+            {
+                "id": 28,
+                "text": "enim ipsum ea nisi eiusmod pariatur nisi elit occaecat",
+                "state": "In corso"
+            },
+            {
+                "id": 29,
+                "text": "occaecat velit officia eu culpa irure",
+                "state": "ToDo"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "amet et magna veniam ut do eu irure el",
+        "color": "violet",
+        "items": [
+            {
+                "id": 0,
+                "text": "do veniam ut esse",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "duis irure",
+                "state": "ToDo"
+            },
+            {
+                "id": 2,
+                "text": "laboris nulla ut qui adipisicing quis dolor",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "est enim non minim tempor et esse aute",
+                "state": "ToDo"
+            },
+            {
+                "id": 4,
+                "text": "excepteur magna mollit sint non irure exercitation quis",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "magna eiusmod",
+                "state": "ToDo"
+            },
+            {
+                "id": 6,
+                "text": "culpa fugiat proident amet minim anim enim sunt esse commodo",
+                "state": "Finito"
+            },
+            {
+                "id": 7,
+                "text": "ea aliquip",
+                "state": "ToDo"
+            },
+            {
+                "id": 8,
+                "text": "voluptate",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "ex nulla officia fugiat anim do commodo et fugiat",
+                "state": "ToDo"
+            },
+            {
+                "id": 10,
+                "text": "pariatur et officia voluptate fugiat tempor adipisicing reprehenderit",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "consequat ut laboris ipsum",
+                "state": "ToDo"
+            },
+            {
+                "id": 12,
+                "text": "qui",
+                "state": "In corso"
+            },
+            {
+                "id": 13,
+                "text": "irure",
+                "state": "In corso"
+            },
+            {
+                "id": 14,
+                "text": "mollit",
+                "state": "Finito"
+            },
+            {
+                "id": 15,
+                "text": "incididunt consequat dolore ullamco eiusmod",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "pariatur commodo non dolor nisi dolore veniam proident ad",
+                "state": "In corso"
+            },
+            {
+                "id": 17,
+                "text": "ut mollit veniam tempor ipsum enim qui",
+                "state": "ToDo"
+            },
+            {
+                "id": 18,
+                "text": "non labore excepteur sunt mollit tempor",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "cupidatat cillum voluptate consectetur",
+                "state": "In corso"
+            },
+            {
+                "id": 20,
+                "text": "est esse",
+                "state": "In corso"
+            },
+            {
+                "id": 21,
+                "text": "amet commodo",
+                "state": "In corso"
+            },
+            {
+                "id": 22,
+                "text": "ea id sint ad dolore",
+                "state": "Finito"
+            },
+            {
+                "id": 23,
+                "text": "velit minim proident nulla irure in qui do sint",
+                "state": "ToDo"
+            },
+            {
+                "id": 24,
+                "text": "eiusmod voluptate esse",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "name": "amet incididunt labore ullamco asdawe asdaefr sadaef fraas sadsa wa",
+        "color": "orange",
+        "items": [
+            {
+                "id": 0,
+                "text": "ipsum ullamco id aute quis anim ad voluptate nulla",
+                "state": "In corso"
+            },
+            {
+                "id": 1,
+                "text": "dolor eu enim dolor sint sint ipsum nulla ullamco minim",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "commodo veniam sint commodo velit veniam nulla",
+                "state": "Finito"
+            },
+            {
+                "id": 3,
+                "text": "ut enim incididunt",
+                "state": "Finito"
+            },
+            {
+                "id": 4,
+                "text": "fugiat",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "aliqua",
+                "state": "ToDo"
+            },
+            {
+                "id": 6,
+                "text": "dolor esse consectetur irure dolor elit",
+                "state": "Finito"
+            },
+            {
+                "id": 7,
+                "text": "aute",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "nisi sint",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "dolore nostrud aute dolore ullamco aliqua veniam consectetur",
+                "state": "Finito"
+            },
+            {
+                "id": 10,
+                "text": "sint occaecat proident ullamco ea",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "irure qui excepteur",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "cupidatat tempor commodo deserunt occaecat aliqua",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "magna do ut adipisicing aliqua velit culpa est",
+                "state": "In corso"
+            },
+            {
+                "id": 14,
+                "text": "officia Lorem nulla ad esse ipsum",
+                "state": "ToDo"
+            },
+            {
+                "id": 15,
+                "text": "culpa sit laborum ullamco non eiusmod duis",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "nostrud dolore consequat ipsum duis aute ea excepteur aliqua",
+                "state": "ToDo"
+            },
+            {
+                "id": 17,
+                "text": "et incididunt ullamco ea eiusmod nisi consectetur sunt ad labore",
+                "state": "Finito"
+            },
+            {
+                "id": 18,
+                "text": "duis eu laborum duis",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "commodo Lorem labore incididunt laboris laboris duis laboris",
+                "state": "In corso"
+            },
+            {
+                "id": 20,
+                "text": "aliqua sit officia laboris duis incididunt aliquip",
+                "state": "Finito"
+            },
+            {
+                "id": 21,
+                "text": "nisi ea duis",
+                "state": "Finito"
+            },
+            {
+                "id": 22,
+                "text": "cupidatat commodo duis consequat do voluptate cillum dolore ullamco fugiat",
+                "state": "ToDo"
+            },
+            {
+                "id": 23,
+                "text": "labore occaecat",
+                "state": "Finito"
+            },
+            {
+                "id": 24,
+                "text": "et ex nulla ea voluptate",
+                "state": "Finito"
+            },
+            {
+                "id": 25,
+                "text": "dolore in id laboris voluptate eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 26,
+                "text": "qui amet voluptate esse ex in anim do",
+                "state": "In corso"
+            },
+            {
+                "id": 27,
+                "text": "sint adipisicing ex anim labore consequat minim dolore esse",
+                "state": "ToDo"
+            },
+            {
+                "id": 28,
+                "text": "elit anim",
+                "state": "Finito"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "name": "ipsum veniam do voluptate laboris i",
+        "color": "sky",
+        "items": [
+            {
+                "id": 0,
+                "text": "consectetur minim amet",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "deserunt nostrud labore minim tempor nostrud ipsum esse elit exercitation",
+                "state": "ToDo"
+            },
+            {
+                "id": 2,
+                "text": "id nulla veniam nostrud ut deserunt ad laborum et",
+                "state": "ToDo"
+            },
+            {
+                "id": 3,
+                "text": "fugiat est proident eu exercitation incididunt",
+                "state": "In corso"
+            },
+            {
+                "id": 4,
+                "text": "quis anim ea",
+                "state": "ToDo"
+            },
+            {
+                "id": 5,
+                "text": "enim in culpa incididunt labore ut laborum aliqua aliquip voluptate",
+                "state": "Finito"
+            },
+            {
+                "id": 6,
+                "text": "aliqua ex cupidatat ex eiusmod magna",
+                "state": "Finito"
+            },
+            {
+                "id": 7,
+                "text": "ad exercitation do nostrud",
+                "state": "ToDo"
+            },
+            {
+                "id": 8,
+                "text": "pariatur ea dolor labore proident",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "officia occaecat ullamco id nulla laborum duis amet sint",
+                "state": "In corso"
+            },
+            {
+                "id": 10,
+                "text": "elit cupidatat ex nulla Lorem tempor fugiat proident sunt",
+                "state": "Finito"
+            },
+            {
+                "id": 11,
+                "text": "reprehenderit irure ipsum tempor excepteur irure ad minim consequat occaecat",
+                "state": "ToDo"
+            },
+            {
+                "id": 12,
+                "text": "amet incididunt sint elit consectetur eiusmod dolor nostrud velit",
+                "state": "In corso"
+            },
+            {
+                "id": 13,
+                "text": "nisi esse esse",
+                "state": "Finito"
+            },
+            {
+                "id": 14,
+                "text": "ipsum eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 15,
+                "text": "esse elit ullamco nisi ullamco dolor dolore laboris",
+                "state": "In corso"
+            },
+            {
+                "id": 16,
+                "text": "do mollit",
+                "state": "Finito"
+            },
+            {
+                "id": 17,
+                "text": "nostrud culpa ut fugiat",
+                "state": "In corso"
+            },
+            {
+                "id": 18,
+                "text": "excepteur labore labore ullamco",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "sint",
+                "state": "ToDo"
+            },
+            {
+                "id": 20,
+                "text": "aliqua laborum ut est proident laboris elit nostrud dolore",
+                "state": "In corso"
+            },
+            {
+                "id": 21,
+                "text": "cupidatat ex consequat ad officia aliqua",
+                "state": "Finito"
+            },
+            {
+                "id": 22,
+                "text": "ullamco aliquip elit dolore ad",
+                "state": "ToDo"
+            },
+            {
+                "id": 23,
+                "text": "duis",
+                "state": "In corso"
+            },
+            {
+                "id": 24,
+                "text": "enim dolor ut eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 25,
+                "text": "labore tempor amet",
+                "state": "In corso"
+            },
+            {
+                "id": 26,
+                "text": "nostrud eu",
+                "state": "ToDo"
+            },
+            {
+                "id": 27,
+                "text": "fugiat non aliqua ut aliqua elit ut elit ex",
+                "state": "Finito"
+            },
+            {
+                "id": 28,
+                "text": "dolore consectetur sit amet pariatur dolore",
+                "state": "ToDo"
+            },
+            {
+                "id": 29,
+                "text": "ut",
+                "state": "Finito"
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "name": "laboris sunt sint dolor dolor dese",
+        "color": "teal",
+        "items": [
+            {
+                "id": 0,
+                "text": "dolor aliqua id eu nostrud eu cillum",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "commodo laboris reprehenderit irure voluptate mollit adipisicing",
+                "state": "ToDo"
+            },
+            {
+                "id": 2,
+                "text": "sint Lorem deserunt id amet",
+                "state": "Finito"
+            },
+            {
+                "id": 3,
+                "text": "deserunt voluptate aliqua excepteur ex est elit enim",
+                "state": "In corso"
+            },
+            {
+                "id": 4,
+                "text": "proident eiusmod deserunt proident ea sint laboris",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "amet sint veniam incididunt nisi adipisicing sit tempor do nulla",
+                "state": "Finito"
+            },
+            {
+                "id": 6,
+                "text": "excepteur excepteur officia elit ut ut",
+                "state": "ToDo"
+            },
+            {
+                "id": 7,
+                "text": "tempor dolor sit nostrud",
+                "state": "In corso"
+            },
+            {
+                "id": 8,
+                "text": "velit eiusmod est sint excepteur excepteur elit excepteur",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "laboris amet reprehenderit cillum",
+                "state": "ToDo"
+            },
+            {
+                "id": 10,
+                "text": "consectetur elit quis culpa irure minim anim qui consectetur",
+                "state": "Finito"
+            },
+            {
+                "id": 11,
+                "text": "ea excepteur irure ut dolore Lorem occaecat",
+                "state": "Finito"
+            },
+            {
+                "id": 12,
+                "text": "quis duis veniam in",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "qui excepteur culpa excepteur qui aliqua laboris",
+                "state": "Finito"
+            },
+            {
+                "id": 14,
+                "text": "reprehenderit dolor nostrud officia reprehenderit commodo laboris",
+                "state": "Finito"
+            },
+            {
+                "id": 15,
+                "text": "dolor quis et",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "name": "est officia en",
+        "color": "cyan",
+        "items": [
+            {
+                "id": 0,
+                "text": "ullamco commodo sint aliqua",
+                "state": "In corso"
+            },
+            {
+                "id": 1,
+                "text": "labore ipsum",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "irure enim adipisicing adipisicing culpa",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "qui minim consequat enim quis commodo proident ad",
+                "state": "Finito"
+            },
+            {
+                "id": 4,
+                "text": "cillum amet veniam non quis ut",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "commodo exercitation laboris cupidatat",
+                "state": "Finito"
+            },
+            {
+                "id": 6,
+                "text": "pariatur ad laboris aliqua est do quis anim ex",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "et sunt ad id velit adipisicing",
+                "state": "In corso"
+            },
+            {
+                "id": 8,
+                "text": "labore et veniam ad eiusmod excepteur",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "ut",
+                "state": "In corso"
+            },
+            {
+                "id": 10,
+                "text": "adipisicing ea excepteur commodo laborum enim elit dolor",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "adipisicing cillum mollit adipisicing elit sunt veniam mollit enim",
+                "state": "Finito"
+            },
+            {
+                "id": 12,
+                "text": "irure",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "anim anim nostrud excepteur dolor ex id mollit ex",
+                "state": "ToDo"
+            },
+            {
+                "id": 14,
+                "text": "aliquip minim reprehenderit id sunt",
+                "state": "ToDo"
+            },
+            {
+                "id": 15,
+                "text": "aliquip nisi veniam pariatur nulla minim ad labore",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "cupidatat sit aliqua tempor elit anim eu cupidatat ullamco",
+                "state": "In corso"
+            },
+            {
+                "id": 17,
+                "text": "pariatur non cupidatat amet excepteur consequat sit esse",
+                "state": "Finito"
+            },
+            {
+                "id": 18,
+                "text": "officia sunt cupidatat occaecat laborum ipsum officia",
+                "state": "ToDo"
+            },
+            {
+                "id": 19,
+                "text": "reprehenderit adipisicing in excepteur pariatur ex do veniam",
+                "state": "Finito"
+            },
+            {
+                "id": 20,
+                "text": "et quis sint veniam voluptate cupidatat adipisicing",
+                "state": "In corso"
+            },
+            {
+                "id": 21,
+                "text": "deserunt sint laborum incididunt enim cupidatat qui veniam consectetur",
+                "state": "ToDo"
+            },
+            {
+                "id": 22,
+                "text": "fugiat aute",
+                "state": "In corso"
+            },
+            {
+                "id": 23,
+                "text": "elit amet voluptate id fugiat reprehenderit sunt enim culpa ipsum",
+                "state": "ToDo"
+            },
+            {
+                "id": 24,
+                "text": "mollit ex labore",
+                "state": "Finito"
+            },
+            {
+                "id": 25,
+                "text": "voluptate aute Lorem ad proident Lorem esse nulla sit",
+                "state": "Finito"
+            },
+            {
+                "id": 26,
+                "text": "non velit commodo occaecat esse veniam dolor dolore exercitation",
+                "state": "ToDo"
+            },
+            {
+                "id": 27,
+                "text": "laborum labore proident in",
+                "state": "In corso"
+            },
+            {
+                "id": 28,
+                "text": "cupidatat nostrud quis",
+                "state": "ToDo"
+            },
+            {
+                "id": 29,
+                "text": "cupidatat esse nostrud occaecat anim sit",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "name": "nulla qui n",
+        "color": "gray",
+        "items": [
+            {
+                "id": 0,
+                "text": "est nostrud eu excepteur ea qui deserunt pariatur labore",
+                "state": "In corso"
+            },
+            {
+                "id": 1,
+                "text": "adipisicing consequat proident ipsum veniam veniam ullamco commodo",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "commodo proident nostrud ut aliqua et officia tempor cillum irure",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "magna amet non exercitation",
+                "state": "Finito"
+            },
+            {
+                "id": 4,
+                "text": "culpa eu aliqua adipisicing id esse elit ad labore",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "qui magna anim elit incididunt laboris in",
+                "state": "ToDo"
+            },
+            {
+                "id": 6,
+                "text": "consectetur nostrud eiusmod reprehenderit ex magna proident eu",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "consequat id commodo deserunt culpa",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "quis quis veniam officia consectetur aliqua tempor",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "incididunt",
+                "state": "ToDo"
+            },
+            {
+                "id": 10,
+                "text": "consequat aliquip culpa elit deserunt incididunt laboris",
+                "state": "ToDo"
+            },
+            {
+                "id": 11,
+                "text": "sint elit dolore fugiat veniam non laborum pariatur dolor cupidatat",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "ad",
+                "state": "ToDo"
+            },
+            {
+                "id": 13,
+                "text": "dolore deserunt velit anim proident anim",
+                "state": "Finito"
+            },
+            {
+                "id": 14,
+                "text": "enim occaecat ullamco sunt do duis sint irure nisi nisi",
+                "state": "In corso"
+            },
+            {
+                "id": 15,
+                "text": "exercitation in",
+                "state": "Finito"
+            },
+            {
+                "id": 16,
+                "text": "commodo pariatur non elit amet do",
+                "state": "ToDo"
+            },
+            {
+                "id": 17,
+                "text": "esse occaecat ad pariatur incididunt id",
+                "state": "ToDo"
+            },
+            {
+                "id": 18,
+                "text": "veniam veniam non ut laborum consequat elit ex sit",
+                "state": "In corso"
+            },
+            {
+                "id": 19,
+                "text": "cupidatat velit sint cupidatat exercitation labore culpa eiusmod non",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "name": "ex amet consectet",
+        "color": "emerald",
+        "items": [
+            {
+                "id": 0,
+                "text": "qui non excepteur sunt tempor reprehenderit incididunt mollit pariatur fugiat",
+                "state": "In corso"
+            },
+            {
+                "id": 1,
+                "text": "laboris exercitation ipsum",
+                "state": "Finito"
+            },
+            {
+                "id": 2,
+                "text": "nisi reprehenderit",
+                "state": "Finito"
+            },
+            {
+                "id": 3,
+                "text": "aliquip ullamco labore sint incididunt anim laboris",
+                "state": "ToDo"
+            },
+            {
+                "id": 4,
+                "text": "incididunt do sunt",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "elit duis proident cillum labore deserunt qui culpa sunt",
+                "state": "In corso"
+            },
+            {
+                "id": 6,
+                "text": "Lorem consectetur Lorem deserunt culpa culpa cillum consectetur officia occaecat",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "aliquip Lorem occaecat duis velit",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "Lorem Lorem deserunt qui qui aliquip labore nisi",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "sint consectetur eiusmod et pariatur magna cupidatat ad est aliquip",
+                "state": "In corso"
+            },
+            {
+                "id": 10,
+                "text": "est",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "qui non aliquip anim",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "eu laborum mollit id deserunt",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "ipsum aliqua mollit minim",
+                "state": "In corso"
+            },
+            {
+                "id": 14,
+                "text": "ad ad dolore occaecat sunt sint ullamco elit Lorem est",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "name": "dolore irure sint commodo dolore elit ",
+        "color": "gray",
+        "items": [
+            {
+                "id": 0,
+                "text": "esse ea quis cupidatat adipisicing dolore ex dolor cillum",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "tempor Lorem occaecat consequat reprehenderit sint",
+                "state": "In corso"
+            },
+            {
+                "id": 2,
+                "text": "laborum reprehenderit cupidatat anim sint tempor ex deserunt culpa duis",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "culpa",
+                "state": "ToDo"
+            },
+            {
+                "id": 4,
+                "text": "aute pariatur",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "nulla velit in consequat cupidatat",
+                "state": "ToDo"
+            },
+            {
+                "id": 6,
+                "text": "adipisicing ut aliquip sunt nostrud est excepteur cillum ut id",
+                "state": "In corso"
+            },
+            {
+                "id": 7,
+                "text": "aute cupidatat consequat irure ipsum id consequat sunt irure adipisicing",
+                "state": "In corso"
+            },
+            {
+                "id": 8,
+                "text": "ea qui eu et pariatur",
+                "state": "In corso"
+            },
+            {
+                "id": 9,
+                "text": "minim",
+                "state": "ToDo"
+            },
+            {
+                "id": 10,
+                "text": "est cupidatat elit excepteur",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "aute enim exercitation in nostrud cillum esse occaecat incididunt velit",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "voluptate magna qui esse eiusmod eiusmod nisi fugiat quis",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "name": "culpa labori",
+        "color": "fuchsia",
+        "items": [
+            {
+                "id": 0,
+                "text": "amet enim amet excepteur velit",
+                "state": "ToDo"
+            },
+            {
+                "id": 1,
+                "text": "duis et do",
+                "state": "Finito"
+            },
+            {
+                "id": 2,
+                "text": "voluptate duis eiusmod consequat ad incididunt",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "in cillum esse et do aute ex incididunt exercitation",
+                "state": "ToDo"
+            },
+            {
+                "id": 4,
+                "text": "anim anim ex dolor ut qui nisi ut adipisicing adipisicing",
+                "state": "Finito"
+            },
+            {
+                "id": 5,
+                "text": "elit nisi",
+                "state": "In corso"
+            },
+            {
+                "id": 6,
+                "text": "reprehenderit mollit consequat",
+                "state": "ToDo"
+            },
+            {
+                "id": 7,
+                "text": "labore id cupidatat laboris veniam duis aliquip esse",
+                "state": "Finito"
+            },
+            {
+                "id": 8,
+                "text": "mollit aliqua adipisicing cupidatat esse",
+                "state": "Finito"
+            },
+            {
+                "id": 9,
+                "text": "aliqua proident deserunt magna sint minim quis eu elit exercitation",
+                "state": "Finito"
+            },
+            {
+                "id": 10,
+                "text": "eu quis anim officia",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "duis amet nisi nulla tempor fugiat in",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "proident nulla incididunt et veniam laborum est amet incididunt in",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "enim veniam",
+                "state": "Finito"
+            },
+            {
+                "id": 14,
+                "text": "commodo ut enim proident cupidatat enim magna",
+                "state": "ToDo"
+            },
+            {
+                "id": 15,
+                "text": "eiusmod cupidatat nulla elit enim aliquip laboris irure",
+                "state": "ToDo"
+            },
+            {
+                "id": 16,
+                "text": "tempor",
+                "state": "Finito"
+            },
+            {
+                "id": 17,
+                "text": "labore irure",
+                "state": "In corso"
+            },
+            {
+                "id": 18,
+                "text": "ad aliquip",
+                "state": "Finito"
+            },
+            {
+                "id": 19,
+                "text": "irure ad pariatur aliqua sint Lorem non nisi esse",
+                "state": "In corso"
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "name": "cupidatat aliquip duis d",
+        "color": "gray",
+        "items": [
+            {
+                "id": 0,
+                "text": "ipsum duis cillum est deserunt",
+                "state": "Finito"
+            },
+            {
+                "id": 1,
+                "text": "pariatur irure enim enim occaecat eu",
+                "state": "Finito"
+            },
+            {
+                "id": 2,
+                "text": "velit",
+                "state": "In corso"
+            },
+            {
+                "id": 3,
+                "text": "proident magna",
+                "state": "ToDo"
+            },
+            {
+                "id": 4,
+                "text": "adipisicing deserunt officia",
+                "state": "In corso"
+            },
+            {
+                "id": 5,
+                "text": "ut velit fugiat ea deserunt consequat",
+                "state": "Finito"
+            },
+            {
+                "id": 6,
+                "text": "labore commodo",
+                "state": "Finito"
+            },
+            {
+                "id": 7,
+                "text": "laboris veniam in incididunt dolor et eiusmod duis velit reprehenderit",
+                "state": "ToDo"
+            },
+            {
+                "id": 8,
+                "text": "id",
+                "state": "ToDo"
+            },
+            {
+                "id": 9,
+                "text": "deserunt consequat do quis nostrud elit ad dolore amet",
+                "state": "Finito"
+            },
+            {
+                "id": 10,
+                "text": "cillum dolor consectetur irure exercitation",
+                "state": "In corso"
+            },
+            {
+                "id": 11,
+                "text": "esse est do pariatur velit",
+                "state": "In corso"
+            },
+            {
+                "id": 12,
+                "text": "laborum",
+                "state": "Finito"
+            },
+            {
+                "id": 13,
+                "text": "ipsum",
+                "state": "ToDo"
+            },
+            {
+                "id": 14,
+                "text": "nulla commodo",
+                "state": "In corso"
+            },
+            {
+                "id": 15,
+                "text": "veniam ex do sit ipsum",
+                "state": "Finito"
+            },
+            {
+                "id": 16,
+                "text": "minim ea ad est qui ea adipisicing quis qui",
+                "state": "Finito"
+            },
+            {
+                "id": 17,
+                "text": "esse esse incididunt voluptate nostrud eu mollit pariatur reprehenderit sit",
+                "state": "ToDo"
+            },
+            {
+                "id": 18,
+                "text": "eiusmod quis Lorem reprehenderit ex ullamco et",
+                "state": "ToDo"
+            },
+            {
+                "id": 19,
+                "text": "tempor duis anim veniam et id",
+                "state": "Finito"
+            },
+            {
+                "id": 20,
+                "text": "veniam",
+                "state": "ToDo"
+            },
+            {
+                "id": 21,
+                "text": "quis culpa enim aute aute laborum non in ullamco",
+                "state": "In corso"
+            },
+            {
+                "id": 22,
+                "text": "cupidatat aute magna irure",
+                "state": "In corso"
+            },
+            {
+                "id": 23,
+                "text": "nulla",
+                "state": "In corso"
+            },
+            {
+                "id": 24,
+                "text": "ad reprehenderit veniam amet pariatur velit aliqua mollit nisi do",
+                "state": "In corso"
+            },
+            {
+                "id": 25,
+                "text": "sint fugiat adipisicing",
+                "state": "Finito"
+            },
+            {
+                "id": 26,
+                "text": "irure velit et esse",
+                "state": "ToDo"
+            },
+            {
+                "id": 27,
+                "text": "sint enim sint",
+                "state": "Finito"
+            },
+            {
+                "id": 28,
+                "text": "enim do quis reprehenderit excepteur",
+                "state": "ToDo"
+            }
+        ]
+    }
+]
