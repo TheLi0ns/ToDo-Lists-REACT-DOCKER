@@ -38,8 +38,8 @@ def client(session):
 @pytest.fixture
 def lists(session):
     lists = [
-        ListTable(name="film", color="#0000FF"), 
-        ListTable(name="anime", color="#800080")
+        ListTable(name="film", color="blue"), 
+        ListTable(name="anime", color="purple")
     ]
 
     session.add(lists[0])
@@ -68,7 +68,7 @@ def items(session, lists):
 
 #region test list endpoints
 def test_create_list(client, session):
-    list = {"name" : "film", "color" : "#0000FF"}
+    list = {"name" : "film", "color" : "blue"}
     response = client.post("/lists", json=list)
 
     assert response.status_code == 200
@@ -111,7 +111,7 @@ def test_get_list_404(client):
 
 def test_update_list(client, session, lists):
     list = lists[0]
-    u_list = {"name" : "spesa", "color" : "#FFEA00"}
+    u_list = {"name" : "spesa", "color" : "yellow"}
 
     response = client.put(f"/lists/{list.id}", json=u_list)
     assert response.status_code == 200
@@ -128,7 +128,7 @@ def test_update_list(client, session, lists):
 
 def test_update_list_no_name(client, session, lists):
     list = lists[0]
-    u_list = {"color" : "#FFEA00"}
+    u_list = {"color" : "yellow"}
 
     response = client.put(f"/lists/{list.id}", json=u_list)
     assert response.status_code == 200
@@ -196,7 +196,7 @@ def test_update_list_no_json(client, session, lists):
 def test_update_list_404(client):
     response = client.put(
         "/lists/1", 
-        json={"name": "film", "color": "#0000FF"}
+        json={"name": "film", "color": "blue"}
     )
     assert response.status_code == 404
 

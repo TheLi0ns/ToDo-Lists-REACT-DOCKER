@@ -39,7 +39,7 @@ def test_fulluse(app_container):
     assert response.status_code == 200
     list["id"] = response.json()["id"]
 
-    list["color"] = "#800080"
+    list["color"] = "purple"
     response = requests.get(api_base_url+f"lists/{list["id"]}")
     assert response.status_code == 200
     data = response.json()
@@ -52,7 +52,7 @@ def test_fulluse(app_container):
                             json={"name": "film", "color": "yellow"})
     assert response.status_code == 200
     data = response.json()
-    list["color"] = "#FFFF00"
+    list["color"] = "yellow"
     assert data["name"] == list["name"]
     assert data["color"] == list["color"]
 

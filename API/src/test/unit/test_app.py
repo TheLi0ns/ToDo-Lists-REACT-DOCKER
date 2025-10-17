@@ -1,6 +1,6 @@
 from api.app import app
 from fastapi.testclient import TestClient
-from api.models.list import check_color
+from api.models.list import ListColor, check_color
 from api.models.item import ItemState, check_state
 from pydantic_core import PydanticCustomError
 import pytest
@@ -22,23 +22,44 @@ def test_live(client):
 #region list model
 def test_List_check_color():
     valid_colors = {
-        "#0000FF": "blue",
-        "#0000FF": (0, 0, 255),
-        "#0000FF": "#0000FF",
-        "#0000FF": "#0000ff",
-        "#0000FF": "0000ff"
+        ListColor.RED: [ListColor.RED, "red", 0],
+        ListColor.ORANGE: [ListColor.ORANGE, "orange", 1],
+        ListColor.AMBER: [ListColor.AMBER, "amber", 2],
+        ListColor.YELLOW: [ListColor.YELLOW, "yellow", 3],
+        ListColor.LIME: [ListColor.LIME, "lime", 4],
+        ListColor.GREEN: [ListColor.GREEN, "green", 5],
+        ListColor.EMERALD: [ListColor.EMERALD, "emerald", 6],
+        ListColor.TEAL: [ListColor.TEAL, "teal", 7],
+        ListColor.CYAN: [ListColor.CYAN, "cyan", 8],
+        ListColor.SKY: [ListColor.SKY, "sky", 9],
+        ListColor.BLUE: [ListColor.BLUE, "blue", 10],
+        ListColor.INDIGO: [ListColor.INDIGO, "indigo", 11],
+        ListColor.VIOLET: [ListColor.VIOLET, "violet", 12],
+        ListColor.PURPLE: [ListColor.PURPLE, "purple", 13],
+        ListColor.FUCHSIA: [ListColor.FUCHSIA, "fuchsia", 14],
+        ListColor.PINK: [ListColor.PINK, "pink", 15],
+        ListColor.ROSE: [ListColor.ROSE, "rose", 16],
+        ListColor.SLATE: [ListColor.SLATE, "slate", 17],
+        ListColor.GRAY: [ListColor.GRAY, "gray", 18],
+        ListColor.ZINC: [ListColor.ZINC, "zinc", 19],
+        ListColor.NEUTRAL: [ListColor.NEUTRAL, "neutral", 20],
+        ListColor.STONE: [ListColor.STONE, "stone", 21],
     }
 
     for (k, v) in valid_colors.items():
-        c = check_color(v)
+        c = check_color(v[0])
+        assert c == k
+        c = check_color(v[1])
+        assert c == k
+        c = check_color(v[2])
         assert c == k
 
 def test_List_check_color_fail():
-    invalid_colors = ["notacolor", 1010]
+    invalid_colors = ["notacolor", 1010, "#ffffff"]
 
     for c in invalid_colors:
-        with pytest.raises(PydanticCustomError):
-            c = check_color(c)
+        c = check_color(c)
+        assert c is None
 #endregion list model
 
 #region item model

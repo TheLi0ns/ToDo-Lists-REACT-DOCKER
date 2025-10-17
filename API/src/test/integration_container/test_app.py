@@ -100,7 +100,7 @@ def test_fulluse(app, db_connection):
         tables = cursor.fetchall()
         table_names = [list(t.values())[0] for t in tables]
 
-    list_data = {"name": "anime", "color": "#800080"}
+    list_data = {"name": "anime", "color": "purple"}
     response = requests.post(api_base_url+"lists", json=list_data)
     assert response.status_code == 200
     list_data["id"] = response.json()["id"]
@@ -119,7 +119,7 @@ def test_fulluse(app, db_connection):
     assert db_list["color"] == list_data["color"]
 
     list_data["name"] = "film"
-    list_data["color"] = "#FFFF00"
+    list_data["color"] = "yellow"
     response = requests.put(api_base_url+f"lists/{list_data["id"]}", 
                             json={"name": "film", "color": "yellow"})
     assert response.status_code == 200

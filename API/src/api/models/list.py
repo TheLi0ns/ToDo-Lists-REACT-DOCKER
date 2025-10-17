@@ -1,11 +1,49 @@
+from enum import Enum
 from typing import Optional
 from pydantic import BaseModel, field_validator
 from pydantic_extra_types.color import Color
 from sqlmodel import Field, SQLModel
 
+class ListColor(str, Enum):
+    RED = "red"
+    ORANGE = "orange"
+    AMBER = "amber"
+    YELLOW = "yellow"
+    LIME = "lime"
+    GREEN = "green"
+    EMERALD = "emerald"
+    TEAL = "teal"
+    CYAN = "cyan"
+    SKY = "sky"
+    BLUE = "blue"
+    INDIGO = "indigo"
+    VIOLET = "violet"
+    PURPLE = "purple"
+    FUCHSIA = "fuchsia"
+    PINK = "pink"
+    ROSE = "rose"
+    SLATE = "slate"
+    GRAY = "gray"
+    ZINC = "zinc"
+    NEUTRAL = "neutral"
+    STONE = "stone"
+
+    @classmethod
+    def from_int(cls, index: int):
+        if index < list(cls).__len__() and index >= 0:
+            return list(cls)[index]
+
 def check_color(c):
-    color_obj = Color(c)
-    return color_obj.as_hex("long").upper()
+    if isinstance(c, ListColor):
+        return c
+    
+    if isinstance(c, int):
+        return ListColor.from_int(c)
+    
+    if isinstance(c, str):
+        for color in ListColor:
+            if color.value.upper() == c.upper():
+                return color
 
 class ListTable(SQLModel, table=True):  
     id: int = Field(default=None, primary_key=True)
