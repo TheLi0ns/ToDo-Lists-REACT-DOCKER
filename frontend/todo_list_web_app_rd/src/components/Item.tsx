@@ -1,4 +1,6 @@
-function Item({item}){
+import type { ItemProp } from "../utils/objects";
+
+function Item({item}: ItemProp){
     return (
         <>
             <div className="card shadow-lg w-full rounded-sm p-3 dark:bg-gray-900/30 bg-gray-200/30 mb-3">
