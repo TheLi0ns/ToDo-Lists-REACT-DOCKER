@@ -38,8 +38,8 @@ def client(session):
 @pytest.fixture
 def lists(session):
     lists = [
-        ListTable(name="film", color="blue"), 
-        ListTable(name="anime", color="purple")
+        ListTable(name="film", color="blue", pinColor="green", pinShape="circle"), 
+        ListTable(name="anime", color="purple", pinColor="orange", pinShape="square")
     ]
 
     session.add(lists[0])
@@ -68,18 +68,22 @@ def items(session, lists):
 
 #region test list endpoints
 def test_create_list(client, session):
-    list = {"name" : "film", "color" : "blue"}
+    list = {"name" : "film", "color" : "blue", "pinColor": "yellow", "pinShape": "circle"}
     response = client.post("/lists", json=list)
 
     assert response.status_code == 200
     data = response.json()
     assert data["name"] == list["name"]
     assert data["color"] == list["color"]
+    assert data["pinColor"] == list["pinColor"]
+    assert data["pinShape"] == list["pinShape"]
     assert "id" in data
     
     d = session.get(ListTable, data["id"])
     assert data["name"] == d.name
     assert data["color"] == d.color
+    assert data["pinColor"] == d.pinColor
+    assert data["pinShape"] == d.pinShape
 
 def test_get_lists(client, lists):
     response = client.get("/lists")
@@ -90,9 +94,13 @@ def test_get_lists(client, lists):
     assert "id" in data[0]
     assert data[0]["name"] == lists[0].name
     assert data[0]["color"] == lists[0].color
+    assert data[0]["pinColor"] == lists[0].pinColor
+    assert data[0]["pinShape"] == lists[0].pinShape
     assert "id" in data[1]
     assert data[1]["name"] == lists[1].name
     assert data[1]["color"] == lists[1].color
+    assert data[1]["pinColor"] == lists[1].pinColor
+    assert data[1]["pinShape"] == lists[1].pinShape
     
 def test_get_list(client, lists):
     list = lists[0]
@@ -104,6 +112,8 @@ def test_get_list(client, lists):
     assert data["id"] == list.id
     assert data["name"] == list.name
     assert data["color"] == list.color
+    assert data["pinColor"] == list.pinColor
+    assert data["pinShape"] == list.pinShape
 
 def test_get_list_404(client):
     response = client.get("/lists/1")
@@ -128,7 +138,11 @@ def test_update_list(client, session, lists):
 
 def test_update_list_no_name(client, session, lists):
     list = lists[0]
-    u_list = {"color" : "yellow"}
+    u_list = {
+        "color": "yellow",
+        "pinColor": "green",
+        "pinShape": "square"
+    }
 
     response = client.put(f"/lists/{list.id}", json=u_list)
     assert response.status_code == 200
@@ -137,15 +151,23 @@ def test_update_list_no_name(client, session, lists):
     assert data["id"] == list.id
     assert data["name"] == list.name
     assert data["color"] == u_list["color"]
+    assert data["pinColor"] == u_list["pinColor"]
+    assert data["pinShape"] == u_list["pinShape"]
 
     session.expire_all()
     d = session.get(ListTable, list.id)
     assert d.name == list.name
     assert d.color == u_list["color"]
+    assert d.pinColor == u_list["pinColor"]
+    assert d.pinShape == u_list["pinShape"]
 
 def test_update_list_no_color(client, session, lists):
     list = lists[0]
-    u_list = {"name" : "spesa"}
+    u_list = {
+        "name": "spesa",
+        "pinColor": "green",
+        "pinShape": "square"
+    }
 
     response = client.put(f"/lists/{list.id}", json=u_list)
     assert response.status_code == 200
@@ -154,11 +176,65 @@ def test_update_list_no_color(client, session, lists):
     assert data["id"] == list.id
     assert data["name"] == u_list["name"]
     assert data["color"] == list.color
+    assert data["pinColor"] == u_list["pinColor"]
+    assert data["pinShape"] == u_list["pinShape"]
 
     session.expire_all()
     d = session.get(ListTable, list.id)
     assert d.name == u_list["name"]
     assert d.color == list.color
+    assert d.pinColor == u_list["pinColor"]
+    assert d.pinShape == u_list["pinShape"]
+
+def test_update_list_no_pinColor(client, session, lists):
+    list = lists[0]
+    u_list = {
+        "name": "spesa",
+        "color": "orange",
+        "pinShape": "square"
+    }
+
+    response = client.put(f"/lists/{list.id}", json=u_list)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == u_list["name"]
+    assert data["color"] == u_list["color"]
+    assert data["pinColor"] == list.pinColor
+    assert data["pinShape"] == u_list["pinShape"]
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == u_list["name"]
+    assert d.color == u_list["color"]
+    assert d.pinColor == list.pinColor
+    assert d.pinShape == u_list["pinShape"]
+
+def test_update_list_no_pinShape(client, session, lists):
+    list = lists[0]
+    u_list = {
+        "name": "spesa",
+        "color": "pink",
+        "pinColor": "green"
+    }
+
+    response = client.put(f"/lists/{list.id}", json=u_list)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert data["id"] == list.id
+    assert data["name"] == u_list["name"]
+    assert data["color"] == u_list["color"]
+    assert data["pinColor"] == u_list["pinColor"]
+    assert data["pinShape"] == list.pinShape
+
+    session.expire_all()
+    d = session.get(ListTable, list.id)
+    assert d.name == u_list["name"]
+    assert d.color == u_list["color"]
+    assert d.pinColor == u_list["pinColor"]
+    assert d.pinShape == list.pinShape
 
 def test_update_list_no_data(client, session, lists):
     list = lists[0]
@@ -171,11 +247,15 @@ def test_update_list_no_data(client, session, lists):
     assert data["id"] == list.id
     assert data["name"] == list.name
     assert data["color"] == list.color
+    assert data["pinColor"] == list.pinColor
+    assert data["pinShape"] == list.pinShape
 
     session.expire_all()
     d = session.get(ListTable, list.id)
     assert d.name == list.name
     assert d.color == list.color
+    assert d.pinColor == list.pinColor
+    assert d.pinShape == list.pinShape
 
 def test_update_list_no_json(client, session, lists):
     list = lists[0]
@@ -187,11 +267,15 @@ def test_update_list_no_json(client, session, lists):
     assert data["id"] == list.id
     assert data["name"] == list.name
     assert data["color"] == list.color
+    assert data["pinColor"] == list.pinColor
+    assert data["pinShape"] == list.pinShape
 
     session.expire_all()
     d = session.get(ListTable, list.id)
     assert d.name == list.name
     assert d.color == list.color
+    assert d.pinColor == list.pinColor
+    assert d.pinShape == list.pinShape
 
 def test_update_list_404(client):
     response = client.put(

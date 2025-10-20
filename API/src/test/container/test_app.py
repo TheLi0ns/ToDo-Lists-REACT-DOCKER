@@ -34,27 +34,31 @@ def test_live(app_container):
 def test_fulluse(app_container):
     api_base_url = "http://localhost:8000/"
 
-    list = {"name": "anime", "color": "purple"}
+    list = {"name": "anime", "color": "purple", "pinColor": "green", "pinShape": "circle"}
     response = requests.post(api_base_url+"lists", json=list)
     assert response.status_code == 200
     list["id"] = response.json()["id"]
 
-    list["color"] = "purple"
     response = requests.get(api_base_url+f"lists/{list["id"]}")
     assert response.status_code == 200
     data = response.json()
     assert data["name"] == list["name"]
     assert data["color"] == list["color"]
+    assert data["pinColor"] == list["pinColor"]
+    assert data["pinShape"] == list["pinShape"]
 
     list["name"] = "film"
     list["color"] = "yellow"
+    list["pinColor"] = "green"
+    list["pinShape"] = "square"
     response = requests.put(api_base_url+f"lists/{list["id"]}", 
-                            json={"name": "film", "color": "yellow"})
+                            json={"name": "film", "color": "yellow", "pinColor": "green", "pinShape": "square"})
     assert response.status_code == 200
     data = response.json()
-    list["color"] = "yellow"
     assert data["name"] == list["name"]
     assert data["color"] == list["color"]
+    assert data["pinColor"] == list["pinColor"]
+    assert data["pinShape"] == list["pinShape"]
 
     item = {"text": "Inception", "state": "ToDo", "list_id":list["id"]}
     response = requests.post(api_base_url+"items", json=item)

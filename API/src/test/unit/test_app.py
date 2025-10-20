@@ -1,6 +1,6 @@
 from api.app import app
 from fastapi.testclient import TestClient
-from api.models.list import ListColor, check_color
+from api.models.list import ListColor, check_color, ListPinShape, check_pinShape, ListPinColor, check_pinColor, ListUpdate
 from api.models.item import ItemState, check_state
 from pydantic_core import PydanticCustomError
 import pytest
@@ -60,6 +60,50 @@ def test_List_check_color_fail():
     for c in invalid_colors:
         c = check_color(c)
         assert c is None
+
+def test_List_check_pinShape():
+    valid_pinShape = {
+        ListPinShape.SQUARE: [ListPinShape.SQUARE, "square", 0],
+        ListPinShape.CIRCLE: [ListPinShape.CIRCLE, "circle", 1]
+    }
+
+    for (k, v) in valid_pinShape.items():
+        s = check_pinShape(v[0])
+        assert s == k
+        s = check_pinShape(v[1])
+        assert s == k
+        s = check_pinShape(v[2])
+        assert s == k
+
+def test_List_check_pinShape_fail():
+    invalid_pinShape = ["notashape", 10]
+
+    for s in invalid_pinShape:
+        s = check_pinShape(s)
+        assert s is None
+
+def test_List_check_pinColor():
+    valid_pinColor = {
+        ListPinColor.ORANGE: [ListPinColor.ORANGE, "orange", 0],
+        ListPinColor.YELLOW: [ListPinColor.YELLOW, "yellow", 1],
+        ListPinColor.GREEN: [ListPinColor.GREEN, "green", 2]        
+    }
+
+    for (k, v) in valid_pinColor.items():
+        pc = check_pinColor(v[0])
+        assert pc == k
+        pc = check_pinColor(v[1])
+        assert pc == k
+        pc = check_pinColor(v[2])
+        assert pc == k
+
+def test_List_check_pinShape_fail():
+    invalid_pinColor = ["notapincolor", 10]
+
+    for pc in invalid_pinColor:
+        pc = check_pinColor(pc)
+        assert pc is None
+
 #endregion list model
 
 #region item model

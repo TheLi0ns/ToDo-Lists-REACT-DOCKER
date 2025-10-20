@@ -27,7 +27,7 @@ function ItemsPage(){
             </Button_modal>
         </div>
         <hr className="w-lg h-1 mx-auto my-4 bg-gray-200 border-0 rounded-sm md:my-10 dark:bg-gray-700"/>
-        <div className={`w-screen h-fit ${colorsClasses[list!.color]} py-5 mb-5`}>
+        <div className={`w-screen h-fit ${colorsClasses[list!.color].full} py-5 mb-5`}>
             <div className="flex flex-col p-5"> 
             {items.map((i) => (
                 <Item key={i.id} item={i}/>

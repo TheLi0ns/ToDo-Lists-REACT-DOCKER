@@ -68,6 +68,8 @@ def test_database_list_table(app, db_connection):
         assert "id" in cols
         assert "name" in cols
         assert "color" in cols
+        assert "pinColor" in cols or "pincolor" in cols
+        assert "pinShape" in cols or "pinshape" in cols
 
 def test_database_item_table(app, db_connection):
     with db_connection.cursor() as cursor:
@@ -89,7 +91,7 @@ def test_database_item_table(app, db_connection):
         assert "list_id" in cols
 
 def test_api_live(app):
-    response = requests.get("http://localhost:8000/")
+    response = requests.get("http://localhost:9000/")
     assert response.status_code == 200
 
 def test_fulluse(app, db_connection):
@@ -100,7 +102,7 @@ def test_fulluse(app, db_connection):
         tables = cursor.fetchall()
         table_names = [list(t.values())[0] for t in tables]
 
-    list_data = {"name": "anime", "color": "purple"}
+    list_data = {"name": "anime", "color": "purple", "pinColor": "green", "pinShape": "square"}
     response = requests.post(api_base_url+"lists", json=list_data)
     assert response.status_code == 200
     list_data["id"] = response.json()["id"]
@@ -117,6 +119,8 @@ def test_fulluse(app, db_connection):
         db_list = cursor.fetchone()
     assert db_list["name"] == list_data["name"]
     assert db_list["color"] == list_data["color"]
+    assert db_list["pinColor"] == list_data["pinColor"]
+    assert db_list["pinShape"] == list_data["pinShape"]
 
     list_data["name"] = "film"
     list_data["color"] = "yellow"
@@ -133,6 +137,8 @@ def test_fulluse(app, db_connection):
         db_list = cursor.fetchone()
     assert db_list["name"] == list_data["name"]
     assert db_list["color"] == list_data["color"]
+    assert db_list["pinColor"] == list_data["pinColor"]
+    assert db_list["pinShape"] == list_data["pinShape"]
 
     item = {"text": "Inception", "state": "ToDo", "list_id":list_data["id"]}
     response = requests.post(api_base_url+"items", json=item)

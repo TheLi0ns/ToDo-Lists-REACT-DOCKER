@@ -1,6 +1,7 @@
 import todos from "../todos.json"
 import List from "../components/List"
-import Button_modal from "../components/button_modal";
+import Button_modal from "../components/Button_modal";
+import List_form from "../components/List_form";
 
 function ListsPage(){
   return (
@@ -8,7 +9,7 @@ function ListsPage(){
       <div className="flex flex-row">
         <p className="dark:text-white text-gray-800 text-4xl px-6 font-sans basis-3/4">Benvenuto Utente</p>
         <Button_modal text="Crea nuova lista" classes="ml-auto mr-3 justify-end">
-          <div>cioa</div>
+          <List_form />
         </Button_modal>
       </div>
       <hr className="w-lg h-1 mx-auto my-4 bg-gray-200 border-0 rounded-sm md:my-10 dark:bg-gray-700"/>

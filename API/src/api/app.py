@@ -55,6 +55,12 @@ def update_list(list_id: int, updated_list: ListUpdate = None, session: Session 
     
     if updated_list.color is not None:
         list.color = updated_list.color
+
+    if updated_list.pinColor is not None:
+        list.pinColor = updated_list.pinColor
+
+    if updated_list.pinShape is not None:
+        list.pinShape = updated_list.pinShape
     
     session.commit()
     session.refresh(list)

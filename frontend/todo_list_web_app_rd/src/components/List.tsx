@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom"
 import { colorsClasses } from "../utils/colors"
-import type { ListProp } from "../utils/objects";
+import { getPin, type ListProp } from "../utils/objects";
 
 function List({ list }: ListProp){    
     const navigate = useNavigate();
@@ -16,9 +16,9 @@ function List({ list }: ListProp){
     }
 
     return (
-        <div className={`card shadow-lg w-full aspect-square ${colorsClasses[list.color]} rounded-sm p-3 hover:z-10 hover:scale-120 transition hover:shadow-5xl ${rotation} hover:rotate-0 transform-gpu group`} onClick={handleClick}>
+        <div className={`card shadow-lg w-full aspect-square ${colorsClasses[list.color].full} rounded-sm p-3 hover:z-10 hover:scale-120 transition hover:shadow-5xl ${rotation} hover:rotate-0 transform-gpu group`} onClick={handleClick}>
             <div className={`absolute -top-1 ${pin_pos} -translate-x-1/2 text-2xl transition-all duration-300`}>
-                🟡
+                {getPin(list.pinShape, list.pinColor)}
             </div>
             <div className={`absolute top-1 right-1 text-2xl transition-all duration-300`}>
                 <button className="inline-flex h-10 w-10 items-center justify-center rounded-full dark:bg-white/20 bg-gray-600/30 transition-colors duration-150 dark:hover:bg-white/10 hover:bg-gray-600/40 text-white dark:text-black">

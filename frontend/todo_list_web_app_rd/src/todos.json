@@ -3,6 +3,8 @@
         "id": 1,
         "name": "id Lorem sint officia cupidatat ",
         "color": "red",
+        "pinColor": "orange",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -155,6 +157,8 @@
         "id": 2,
         "name": "consequat c",
         "color": "orange",
+        "pinColor": "green",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -302,6 +306,8 @@
         "id": 3,
         "name": "ad ad magna veni",
         "color": "amber",
+        "pinColor": "yellow",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -424,6 +430,8 @@
         "id": 4,
         "name": "magna officia est fugiat commod",
         "color": "yellow",
+        "pinColor": "orange",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -581,6 +589,8 @@
         "id": 5,
         "name": "amet et magna veniam ut do eu irure el",
         "color": "lime",
+        "pinColor": "green",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -713,6 +723,8 @@
         "id": 6,
         "name": "amet incididunt labore ullamco asdawe asdaefr sadaef fraas sadsa wa",
         "color": "green",
+        "pinColor": "yellow",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -865,6 +877,8 @@
         "id": 7,
         "name": "ipsum veniam do voluptate laboris i",
         "color": "emerald",
+        "pinColor": "orange",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -1022,6 +1036,8 @@
         "id": 8,
         "name": "laboris sunt sint dolor dolor dese",
         "color": "teal",
+        "pinColor": "green",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -1109,6 +1125,8 @@
         "id": 9,
         "name": "est officia en",
         "color": "cyan",
+        "pinColor": "yellow",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -1266,6 +1284,8 @@
         "id": 10,
         "name": "nulla qui n",
         "color": "sky",
+        "pinColor": "orange",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -1373,6 +1393,8 @@
         "id": 11,
         "name": "ex amet consectet",
         "color": "blue",
+        "pinColor": "green",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -1455,6 +1477,8 @@
         "id": 12,
         "name": "dolore irure sint commodo dolore elit ",
         "color": "indigo",
+        "pinColor": "yellow",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -1527,6 +1551,8 @@
         "id": 13,
         "name": "culpa labori",
         "color": "violet",
+        "pinColor": "orange",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -1634,6 +1660,8 @@
         "id": 14,
         "name": "cupidatat aliquip duis d",
         "color": "purple",
+        "pinColor": "green",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -1786,6 +1814,8 @@
         "id": 15,
         "name": "cupidatat aliquip duis d",
         "color": "fuchsia",
+        "pinColor": "yellow",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -1938,6 +1968,8 @@
         "id": 16,
         "name": "cupidatat aliquip duis d",
         "color": "pink",
+        "pinColor": "orange",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -2090,6 +2122,8 @@
         "id": 17,
         "name": "cupidatat aliquip duis d",
         "color": "rose",
+        "pinColor": "green",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -2242,6 +2276,8 @@
         "id": 18,
         "name": "cupidatat aliquip duis d",
         "color": "slate",
+        "pinColor": "yellow",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -2394,6 +2430,8 @@
         "id": 19,
         "name": "cupidatat aliquip duis d",
         "color": "gray",
+        "pinColor": "orange",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -2546,6 +2584,8 @@
         "id": 20,
         "name": "cupidatat aliquip duis d",
         "color": "zinc",
+        "pinColor": "green",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
@@ -2698,6 +2738,8 @@
         "id": 21,
         "name": "cupidatat aliquip duis d",
         "color": "neutral",
+        "pinColor": "yellow",
+        "pinShape": "circle",
         "items": [
             {
                 "id": 0,
@@ -2850,6 +2892,8 @@
         "id": 22,
         "name": "cupidatat aliquip duis d",
         "color": "stone",
+        "pinColor": "orange",
+        "pinShape": "square",
         "items": [
             {
                 "id": 0,
