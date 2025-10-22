@@ -1,4 +1,4 @@
-import { colorsClasses } from "../utils/colors";
+import { colorsClasses } from "../../utils/colors";
 
 function Color_singleValue({...props}){
     let data = colorsClasses[props.getValue()[0].value]

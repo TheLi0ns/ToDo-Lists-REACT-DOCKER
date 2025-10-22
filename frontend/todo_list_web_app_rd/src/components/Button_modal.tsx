@@ -1,22 +1,15 @@
-import { useState, type ReactNode } from "react";
+import { type ReactNode } from "react";
 import Modal from "./Modal";
 import Action_button from "./Action_button";
+import { useModal } from "../hooks/useModal";
 
-function Button_modal({ text, classes, children }: {string, string, ReactNode}){
-    const [isModalOpen, setIsModalOpen] = useState(false);
-
-    const handleOpenModal = () => {
-        setIsModalOpen(true);
-    };
-
-    const handleCloseModal = () => {
-        setIsModalOpen(false);
-    };
+function Button_modal({ text, classes, children }: {text: string, classes: string, children: ReactNode}){
+    const {isOpen, open, close} = useModal()
 
     return(
         <>
-            <Action_button onClick={handleOpenModal} classes={classes}>{text}</Action_button>
-            <Modal isOpen={isModalOpen} onClose={handleCloseModal}>
+            <Action_button onClick={open} classes={classes}>{text}</Action_button>
+            <Modal isOpen={isOpen} onClose={close}>
                 {children}
             </Modal>
         </>

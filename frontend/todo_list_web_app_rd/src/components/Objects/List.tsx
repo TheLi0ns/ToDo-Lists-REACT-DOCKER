@@ -1,9 +1,14 @@
 import { useNavigate } from "react-router-dom"
-import { colorsClasses } from "../utils/colors"
-import { getPin, type ListProp } from "../utils/objects";
+import { colorsClasses } from "../../utils/colors"
+import { getPin, type ListProp } from "../../utils/objects";
+import { useModal } from "../../hooks/useModal";
+import Modal from "../Modal";
+import List_form from "../Forms/List_form";
 
 function List({ list }: ListProp){    
     const navigate = useNavigate();
+
+    const {isOpen, open, close} = useModal()
     
     const rotations: string[] = ["-rotate-1", "rotate-1", "rotate-0", "rotate-2", "-rotate-2"]
     const rotation: string = rotations[list.id % rotations.length]
@@ -33,6 +38,9 @@ function List({ list }: ListProp){
                     {list.name}
                 </p>
             </div>
+            <Modal isOpen={isOpen} onClose={close}>
+                <List_form /> 
+            </Modal>
         </div>
     )
 }

@@ -7,7 +7,7 @@ export function getPin(pinShape: string, pinColor: string){
        "🟢"
 }
 
-type List = {
+export type List = {
     id: number;
     name: string;
     color: string;
@@ -26,10 +26,17 @@ export interface ListProp{
     list: List
 }
 
+export const itemStates = ["", "ToDo", "In corso", "Completato"] as const
+
 type Item = {
     id: number;
     text: string
-    state: string
+    state: typeof itemStates[number]
+}
+
+export type ItemCreate = {
+    text: string
+    state: typeof itemStates[number]
 }
 
 export interface ItemProp{

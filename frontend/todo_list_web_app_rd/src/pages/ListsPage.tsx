@@ -1,7 +1,7 @@
 import todos from "../todos.json"
-import List from "../components/List"
+import List from "../components/Objects/List"
 import Button_modal from "../components/Button_modal";
-import List_form from "../components/List_form";
+import List_form from "../components/Forms/List_form";
 
 function ListsPage(){
   return (

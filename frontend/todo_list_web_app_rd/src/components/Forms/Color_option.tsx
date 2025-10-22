@@ -1,4 +1,4 @@
-import { colorsClasses } from "../utils/colors";
+import { colorsClasses } from "../../utils/colors";
 
 function Color_option({data, value, children, label, ...props}){
     return (

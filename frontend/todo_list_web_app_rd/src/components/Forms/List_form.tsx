@@ -1,18 +1,17 @@
-import Select from "react-select";
 import Color_option from "./Color_option";
-import { colorsClasses } from "../utils/colors";
+import { colorsClasses } from "../../utils/colors";
 import Color_singleValue from "./Color_singleValue";
-import Action_button from "./Action_button";
+import Action_button from "../Action_button";
 import { use, useState } from "react";
 import { useForm } from "react-hook-form";
-import { ModalContext } from "./Modal";
-import type { ListCreate } from "../utils/objects";
+import { ModalContext } from "../Modal";
+import type { ListCreate } from "../../utils/objects";
+import MySelect from "../MySelect";
 
 function List_form(){
     const closeModal = use(ModalContext)   
     const options = Object.values(colorsClasses).map(color => ({label: color.label, value: color.value}))
 
-    // Aggiunta di React Hook Form
     const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<ListCreate>({
         defaultValues: {
             name: "",
@@ -29,10 +28,8 @@ function List_form(){
         return (pinColor != "" && pinColor != color) || (pinShape != "" && pinShape != shape)
     }
 
-    // Funzione di submit
     const onSubmit = (data: ListCreate) => {
         console.log(data);
-        // Qui puoi gestire l'invio del form
 
         closeModal()
     }
@@ -52,34 +49,18 @@ function List_form(){
             </div>
             <div className="mb-5">
                 <label htmlFor="color" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Color</label>
-                <Select 
-                    id="color" 
+                
+                <MySelect 
+                    id="color"
                     options={options}
-                    classNames={{
-                        container: () => 'relative bg-gray-300 dark:bg-gray-700',
-                        control: () => 
-                            `border-gray-300 dark:bg-gray-700 
-                            focus:border-blue-500 focus:dark:border-blue-900
-                            rounded-lg bg-gray-100 dark:bg-gray-700 transition-colors`,
-                        input: () => 'text-gray-900',
-                        menu: () => 'mt-1 border border-gray-900 rounded-lg shadow-lg bg-white z-10',
-                        menuList: () => 'py-1 dark:bg-gray-700 bg-gray-200',
-                        indicatorsContainer: () => 'absolute right-0 h-full bg-gray-100 dark:bg-gray-700',
-                        dropdownIndicator: () => 'hover:bg-gray-100 dark:hover:bg-gray-600 p-1 text-gray-600 dark:text-gray-300',
-                    }}
-                    components={{
-                        Option: (props) => <Color_option {...props} />,
-                        ValueContainer: (props) => <Color_singleValue {...props} />
-                    }}
-                    isClearable={false}
-                    isSearchable={false}
-                    defaultValue={options[0]}
+                    option_comp={(props) => <Color_option {...props} />}
+                    valueContainer_comp={(props) => <Color_singleValue {...props} />}
                     onChange={(selectedOption) => setValue("color", selectedOption?.value || "")}
                 />
                 {errors.color && <span className="text-red-500 text-sm">{errors.color.message}</span>}
             </div>
             <div className="mb-5">
-                <label htmlFor="name" className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magnete</label>
+                <label className="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Magnete</label>
                 <div className="flex flex-col w-[70%]">
                     <div className="flex flex-row items-center">
                         <div className="basis-1/4"></div>
