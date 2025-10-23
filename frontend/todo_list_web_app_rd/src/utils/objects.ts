@@ -28,7 +28,7 @@ export interface ListProp{
 
 export const itemStates = ["", "ToDo", "In corso", "Completato"] as const
 
-type Item = {
+export type Item = {
     id: number;
     text: string
     state: typeof itemStates[number]

@@ -1,19 +1,28 @@
 import { useForm } from "react-hook-form";
-import { itemStates, type ItemCreate } from "../../utils/objects"
+import { itemStates, type Item, type ItemCreate } from "../../utils/objects"
 import { ModalContext } from "../Modal"
 import { use } from "react";
 import MySelect from "../MySelect";
 import Action_button from "../Action_button";
 
-function Item_form(){
+type Props = 
+    | {update?: false; defaultValue?: Item}
+    | {update: true; defaultValue: Item}
+
+
+function Item_form({update, defaultValue}: Props){
     const closeModal = use(ModalContext)
     const options = itemStates.map(s => ({label: s, value: s}))
     
     const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<ItemCreate>({
         defaultValues: {
-            
+            text: defaultValue ? defaultValue.text : "",
         }
     });
+
+    let select_defaultValue
+    if (defaultValue)
+        select_defaultValue = {label: defaultValue?.state, value: defaultValue?.state}
 
     const onSubmit = (data: ItemCreate) => {
         console.log(data);
@@ -41,10 +50,11 @@ function Item_form(){
                     id="state"
                     options={options}
                     onChange={(selectedOption) => setValue("state", selectedOption?.value || "")}
+                    defaultValue={defaultValue ? select_defaultValue : options[0]}
                 />
                 {errors.state && <span className="text-red-500 text-sm">{errors.state.message}</span>}
             </div>
-            <Action_button type="submit" classes="p-2 text-lg">Crea</Action_button>
+            <Action_button classes="p-2 text-lg">{update ? "Modifica": "Crea"}</Action_button>
         </form>
         </>
     )

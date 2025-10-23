@@ -2,27 +2,44 @@ import Color_option from "./Color_option";
 import { colorsClasses } from "../../utils/colors";
 import Color_singleValue from "./Color_singleValue";
 import Action_button from "../Action_button";
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { ModalContext } from "../Modal";
-import type { ListCreate } from "../../utils/objects";
+import type { List, ListCreate } from "../../utils/objects";
 import MySelect from "../MySelect";
 
-function List_form(){
+type Props = 
+    | {update?: false; defaultValue?: List}
+    | {update: true; defaultValue: List}
+
+function List_form({update, defaultValue}: Props){
+
+    useEffect(() => {
+        if (defaultValue){
+            setPinColor(defaultValue.pinColor)
+            setPinShape(defaultValue.pinShape)
+        }
+    }, []);
+
     const closeModal = use(ModalContext)   
     const options = Object.values(colorsClasses).map(color => ({label: color.label, value: color.value}))
 
     const { register, handleSubmit, formState: { errors }, setValue, watch } = useForm<ListCreate>({
         defaultValues: {
-            name: "",
-            color: options[0]?.value || "",
-            pinColor: "",
-            pinShape: ""
+            name: defaultValue ? defaultValue.name : "",
+            color: defaultValue ? defaultValue.color : options[0]!.value,
+            pinColor: defaultValue ? defaultValue.pinColor : "",
+            pinShape: defaultValue ? defaultValue.pinShape : ""
         }
     });
 
     let [pinColor, setPinColor] = useState("")
     let [pinShape, setPinShape] = useState("")
+
+    let select_defaultValue
+    if (defaultValue)
+        select_defaultValue = {label: colorsClasses[defaultValue.color].label, value: colorsClasses[defaultValue.color].value}
+    
 
     const lowOpacity = (color: string, shape: string) => {
         return (pinColor != "" && pinColor != color) || (pinShape != "" && pinShape != shape)
@@ -56,6 +73,7 @@ function List_form(){
                     option_comp={(props) => <Color_option {...props} />}
                     valueContainer_comp={(props) => <Color_singleValue {...props} />}
                     onChange={(selectedOption) => setValue("color", selectedOption?.value || "")}
+                    defaultValue={defaultValue ? select_defaultValue : options[0]}
                 />
                 {errors.color && <span className="text-red-500 text-sm">{errors.color.message}</span>}
             </div>
@@ -144,7 +162,7 @@ function List_form(){
                 {errors.pinColor && <span className="text-red-500 text-sm">{errors.pinColor.message}</span>}
                 {errors.pinShape && <span className="text-red-500 text-sm">{errors.pinShape.message}</span>}
             </div>
-            <Action_button type="submit" classes="p-2 text-lg">Crea</Action_button>
+            <Action_button classes="p-2 text-lg">{update ? "Modifica": "Crea"}</Action_button>
         </form>
     );
 }

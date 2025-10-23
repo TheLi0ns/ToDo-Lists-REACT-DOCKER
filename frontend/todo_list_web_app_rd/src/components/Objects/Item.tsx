@@ -1,6 +1,11 @@
+import { useModal } from "../../hooks/useModal";
 import type { ItemProp } from "../../utils/objects";
+import Item_form from "../Forms/Item_form";
+import Modal from "../Modal";
 
 function Item({item}: ItemProp){
+
+    const {isOpen: isModalOpen, open: openModal, close: closeModal} = useModal()
 
     return (
         <>
@@ -9,8 +14,19 @@ function Item({item}: ItemProp){
                     <div className="basis-3/4 inline-flex items-center">
                         <p className="dark:text-white">{item.text}</p>
                     </div>
-                    <div className="basis-3/16 inline-flex items-center">
+                    <div className="basis-2/16 inline-flex items-center">
                         <p className="dark:text-white">{item.state}</p>
+                    </div>
+                    <div className="basis-1/16">
+                        <button className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 dark:bg-blue-700 text-white drop-shadow-sm transition-colors duration-150 hover:bg-blue-600 hover:dark:bg-blue-800" onClick={openModal}>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16.5 3.5L20.5 7.5L9 19H5V15L16.5 3.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M15 5L19 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <Modal isOpen={isModalOpen} onClose={closeModal}>
+                            <Item_form update defaultValue={item} />
+                        </Modal>
                     </div>
                     <div className="basis-1/16">
                         <button className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-red-500 dark:bg-red-700 text-white drop-shadow-sm transition-colors duration-150 hover:bg-red-600 hover:dark:bg-red-800">

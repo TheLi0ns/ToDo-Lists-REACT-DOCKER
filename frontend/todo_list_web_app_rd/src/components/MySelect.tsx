@@ -33,6 +33,7 @@ function MySelect(
         indicatorsContainer: () => 'absolute right-0 h-full bg-gray-100 dark:bg-gray-700',
         dropdownIndicator: () => 'hover:bg-gray-100 dark:hover:bg-gray-600 p-1 text-gray-600 dark:text-gray-300',
         valueContainer: (base) => `${base} bg-gray-100 dark:bg-gray-700 dark:text-white`,
+        singleValue: (base) => `${base} bg-gray-100 dark:bg-gray-700 dark:text-white`,
         option: (base) => `${base}  bg-gray-100 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white`
       }}
       components={{
