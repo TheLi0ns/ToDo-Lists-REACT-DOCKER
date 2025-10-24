@@ -1,18 +1,21 @@
 import { useNavigate, useSearchParams } from "react-router-dom"
 import Item from "../components/Objects/Item"
-import todos from "../todos.json"
 import { colorsClasses } from "../utils/colors"
 import Button_modal from "../components/Button_modal"
 import Return_button from "../components/Return_button"
 import Item_form from "../components/Forms/Item_form"
+import useApi from "../hooks/useApi"
+import { type Item as TItem, type List as TList} from "../utils/objects"
+import Loading_spinner from "../components/Loading_spinner"
 
 function ItemsPage(){
     const navigate = useNavigate();
 
     const [params] = useSearchParams()
     const list_id = Number(params.get("id"))
-    const list = todos.find((l) => l.id == list_id)!;
-    const items = list.items;
+
+    const {data: list, isLoading: isLoading_list, error: error_list} = useApi<TList>(`/lists/${list_id}`)
+    const {data: items, isLoading: isLoading_items, error: error_items} = useApi<TItem[]>("/items", undefined, {list_id: list_id})
 
     const handle_return = () =>{
         navigate("/")
@@ -22,19 +25,35 @@ function ItemsPage(){
     <>
         <Return_button navigateTo={handle_return}/>
         <div className="flex flex-row">
-            <p className="dark:text-white text-gray-800 text-4xl px-6 font-sans basis-3/4">Lista: {list.name}</p>
+            <Loading_spinner isLoading={isLoading_list}>
+                { () => {
+                    if (list)
+                        return (
+                            <p className="dark:text-white text-gray-800 text-4xl px-6 font-sans basis-3/4">Lista: {list.name}</p>
+                        ) 
+                }}
+            </Loading_spinner>
             <Button_modal text="Crea nuovo elemento" classes="ml-auto mr-3 justify-end">
                 <Item_form />
             </Button_modal>
         </div>
         <hr className="w-lg h-1 mx-auto my-4 bg-gray-200 border-0 rounded-sm md:my-10 dark:bg-gray-700"/>
-        <div className={`w-screen h-fit ${colorsClasses[list!.color].full} py-5 mb-5`}>
-            <div className="flex flex-col p-5"> 
-            {items.map((i) => (
-                <Item key={i.id} item={i}/>
-            ))} 
-            </div>
-        </div>
+        <Loading_spinner isLoading={isLoading_list}>
+            { () => {
+                if (list)
+                    return (
+                        <div className={`w-screen h-fit ${colorsClasses[list!.color].full} py-5 mb-5`}>
+                            <div className="flex flex-col p-5">
+                                <Loading_spinner isLoading={isLoading_items}>
+                                    {() => items!.map((i) => (
+                                        <Item key={i.id} item={i}/>
+                                    ))} 
+                                </Loading_spinner>
+                            </div>
+                        </div>
+                    )
+            }}
+        </Loading_spinner>
     </>
   )
 }

@@ -6,7 +6,7 @@ export const ModalContext = createContext(()=>{})
 function Modal({ isOpen, onClose, children }: 
     {isOpen: boolean; onClose: () => void; children: ReactNode;}) {
   useEffect(() => {
-    const handleEscape = (e) => {
+    const handleEscape = (e: { key: string; }) => {
       if (e.key === 'Escape') {
         onClose();
       }
@@ -53,7 +53,7 @@ function Modal({ isOpen, onClose, children }:
         </div>
       </div>
     </div>,
-    document.getElementById("modal-root")
+    document.getElementById("modal-root")!
   );
 };
 

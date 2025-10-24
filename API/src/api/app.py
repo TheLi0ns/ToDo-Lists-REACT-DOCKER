@@ -1,5 +1,6 @@
 import os
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from sqlmodel import SQLModel, Session, create_engine, select
 from api.models.list import ListTable, ListCreate, ListUpdate
 from api.models.item import ItemTable, ItemCreate, ItemUpdate
@@ -12,6 +13,13 @@ def get_session():
         yield session
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 @app.get("/")
 def live():
