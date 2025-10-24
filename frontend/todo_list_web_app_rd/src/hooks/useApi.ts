@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
+import { API_URL } from "../utils/api";
 
-const API_URL = "http://localhost:8080"
-
-function useApi<T>(path: string, body?: object, searchParams?: object, method: "GET" | "POST" | "PUT" | "DELETE" = "GET"): 
+function useApi<T>(path: string, body?: object, searchParams?: object, method: "GET" | "POST" | "PUT" | "DELETE" = "GET", requestAgain?: number): 
     {
         data: T | null;
         isLoading: boolean;
@@ -15,15 +14,17 @@ function useApi<T>(path: string, body?: object, searchParams?: object, method: "
 
     const url = `${API_URL}${path}${searchParams ? `?${new URLSearchParams(searchParams as Record<string, string>)}`: "" }`
     
-    const req = body ? {method: method, body: JSON.stringify(body)} : {method: method}
+    const req = body ? {method: method, body: JSON.stringify(body), headers: {'Content-Type': 'application/json'}} : {method: method}
 
     useEffect(() => {
+        setLoading(true)
         fetch(url, req)
             .then(res => res.json())
             .then(setData)
             .catch(setError)
+            .catch(alert)
             .finally(() => setLoading(false))
-    }, [url])
+    }, [url, requestAgain])
 
     return {data, isLoading, error}
 }

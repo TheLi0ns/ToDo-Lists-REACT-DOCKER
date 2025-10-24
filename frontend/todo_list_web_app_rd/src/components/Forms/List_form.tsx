@@ -7,12 +7,13 @@ import { useForm } from "react-hook-form";
 import { ModalContext } from "../Modal";
 import type { List, ListCreate } from "../../utils/objects";
 import MySelect from "../MySelect";
+import {apiRequest} from "../../utils/api";
 
 type Props = 
-    | {update?: false; defaultValue?: List}
-    | {update: true; defaultValue: List}
+    | {update?: false; defaultValue?: List; triggerRefresh: () => void}
+    | {update: true; defaultValue: List; triggerRefresh: () => void}
 
-function List_form({update, defaultValue}: Props){
+function List_form({update, defaultValue, triggerRefresh}: Props){
 
     useEffect(() => {
         if (defaultValue){
@@ -47,8 +48,14 @@ function List_form({update, defaultValue}: Props){
 
     const onSubmit = (data: ListCreate) => {
         console.log(data);
-
+        if(!update){
+            apiRequest("/lists", data, undefined, "POST")
+        }
+        
         closeModal()
+        setTimeout(() => {
+            triggerRefresh()
+        }, 1000);
     }
 
     return (

@@ -4,17 +4,21 @@ import List_form from "../components/Forms/List_form";
 import useApi from "../hooks/useApi";
 import { type List as TList } from "../utils/objects";
 import Loading_spinner from "../components/Loading_spinner";
+import { useState } from "react";
 
 function ListsPage(){
 
-  let {data: lists, isLoading, error} = useApi<TList[]>("/lists")
+  const [refreshTrigger, setRefresh] = useState(0)
+  const triggerRefresh = () => setRefresh(refreshTrigger+1)
+
+  let {data: lists, isLoading, error} = useApi<TList[]>("/lists", undefined, undefined, 'GET', refreshTrigger)
 
   return (
     <>
       <div className="flex flex-row">
         <p className="dark:text-white text-gray-800 text-4xl px-6 font-sans basis-3/4">Benvenuto Utente</p>
         <Button_modal text="Crea nuova lista" classes="ml-auto mr-3 justify-end">
-          <List_form />
+          <List_form triggerRefresh={triggerRefresh}/>
         </Button_modal>
       </div>
       <hr className="w-lg h-1 mx-auto my-4 bg-gray-200 border-0 rounded-sm md:my-10 dark:bg-gray-700"/>
