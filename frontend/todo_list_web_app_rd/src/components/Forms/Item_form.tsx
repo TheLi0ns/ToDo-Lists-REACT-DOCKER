@@ -32,9 +32,7 @@ function Item_form({list_id, update, defaultValue, triggerRefresh}: Props){
         }
 
         closeModal()
-        setTimeout(() => {
-            triggerRefresh()
-        }, 1000);
+        triggerRefresh()
     }
 
     return (

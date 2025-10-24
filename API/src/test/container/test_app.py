@@ -8,8 +8,8 @@ from testcontainers.core.waiting_utils import wait_for_logs
 
 subprocess.run([
     "docker", "build", 
-    "-t", "api_todo_rd:test",  # Tag dell'immagine
-    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")  # Path al Dockerfile
+    "-t", "api_todo_rd:test",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")
 ], check=True)
 
 @pytest.fixture(scope="session")

@@ -32,6 +32,7 @@ export type Item = {
     id: number;
     text: string
     state: typeof itemStates[number]
+    list_id: number
 }
 
 export type ItemCreate = {

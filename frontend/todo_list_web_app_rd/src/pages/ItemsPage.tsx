@@ -18,7 +18,8 @@ function ItemsPage(){
     const {data: list, isLoading: isLoading_list, error: error_list} = useApi<TList>(`/lists/${list_id}`)
     
     const [refreshTrigger, setRefresh] = useState(0)
-    const triggerRefresh = () => setRefresh(refreshTrigger+1)
+    const triggerRefresh = () => setTimeout(() => setRefresh(refreshTrigger+1), 1000)
+    
     const {data: items, isLoading: isLoading_items, error: error_items} = useApi<TItem[]>("/items", undefined, {list_id: list_id}, "GET", refreshTrigger)
 
     const handle_return = () =>{
@@ -50,7 +51,7 @@ function ItemsPage(){
                             <div className="flex flex-col p-5">
                                 <Loading_spinner isLoading={isLoading_items}>
                                     {() => items!.map((i) => (
-                                        <Item key={i.id} item={i}/>
+                                        <Item key={i.id} item={i} refreshTrigger={triggerRefresh}/>
                                     ))} 
                                 </Loading_spinner>
                             </div>

@@ -1,0 +1,43 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Backend",
+            "type": "shell",
+            "command": "docker compose up -d",
+            "group": "none",
+            "presentation": {
+                "panel": "shared",
+                "group": "dev-terminal"
+            },
+            "runOptions": {
+                "runOn": "default"
+            }
+        },
+        {
+            "label": "Start Frontend",
+            "type": "shell",
+            "command": "cd frontend/todo_list_web_app_rd; npm run dev",
+            "group": "none",
+            "presentation": {
+                "panel": "shared",
+                "group": "dev-terminal"
+            },
+            "runOptions": {
+                "runOn": "default"
+            }
+        },
+        {
+            "label": "🚀 Start All Services",
+            "dependsOrder": "parallel",
+            "dependsOn": [
+                "Start Backend",
+                "Start Frontend"
+            ],
+            "group": "none",
+            "runOptions": {
+                "runOn": "folderOpen"
+            }
+        }
+    ]
+}

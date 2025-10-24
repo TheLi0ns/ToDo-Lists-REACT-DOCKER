@@ -9,7 +9,7 @@ import { useState } from "react";
 function ListsPage(){
 
   const [refreshTrigger, setRefresh] = useState(0)
-  const triggerRefresh = () => setRefresh(refreshTrigger+1)
+  const triggerRefresh = () => setTimeout(() => setRefresh(refreshTrigger+1), 1000)
 
   let {data: lists, isLoading, error} = useApi<TList[]>("/lists", undefined, undefined, 'GET', refreshTrigger)
 
@@ -26,7 +26,7 @@ function ListsPage(){
         <div className="grid lg:grid-cols-8 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-5 p-5">
           <Loading_spinner isLoading={isLoading}>
             {() => lists!.map((l) => (
-              <List key={l.id} list={l}/>
+              <List key={l.id} list={l} refreshTrigger={triggerRefresh}/>
             ))} 
           </Loading_spinner> 
         </div>

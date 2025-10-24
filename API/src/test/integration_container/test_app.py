@@ -8,7 +8,7 @@ from testcontainers.compose import DockerCompose
 
 subprocess.run([
     "docker", "compose", 
-    "-f", os.path.join(os.path.dirname(os.path.abspath(__file__)), "docker-compose.test.yaml"),  # Path al docker-compose.yaml
+    "-f", os.path.join(os.path.dirname(os.path.abspath(__file__)), "docker-compose.test.yaml"),
     "build", "--no-cache"
 ], check=True)
 

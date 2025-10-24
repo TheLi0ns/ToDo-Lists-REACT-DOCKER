@@ -53,9 +53,7 @@ function List_form({update, defaultValue, triggerRefresh}: Props){
         }
         
         closeModal()
-        setTimeout(() => {
-            triggerRefresh()
-        }, 1000);
+        triggerRefresh()
     }
 
     return (
