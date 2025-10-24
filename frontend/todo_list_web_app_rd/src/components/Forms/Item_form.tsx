@@ -4,13 +4,14 @@ import { ModalContext } from "../Modal"
 import { use } from "react";
 import MySelect from "../MySelect";
 import Action_button from "../Action_button";
+import { apiRequest } from "../../utils/api";
 
 type Props = 
-    | {update?: false; defaultValue?: Item}
-    | {update: true; defaultValue: Item}
+    | {list_id: number; update?: false; defaultValue?: Item; triggerRefresh: () => void}
+    | {list_id: number; update: true; defaultValue: Item; triggerRefresh: () => void}
 
 
-function Item_form({update, defaultValue}: Props){
+function Item_form({list_id, update, defaultValue, triggerRefresh}: Props){
     const closeModal = use(ModalContext)
     const options = itemStates.map(s => ({label: s, value: s}))
     
@@ -26,8 +27,14 @@ function Item_form({update, defaultValue}: Props){
 
     const onSubmit = (data: ItemCreate) => {
         console.log(data);
+        if(!update){
+            apiRequest("/items", {...data, list_id: list_id}, undefined, "POST")
+        }
 
         closeModal()
+        setTimeout(() => {
+            triggerRefresh()
+        }, 1000);
     }
 
     return (
